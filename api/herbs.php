@@ -6,6 +6,12 @@ $herbs = require __DIR__ . '/../data/herbs.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: public, max-age=300');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, OPTIONS');
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 $query = normalize_search((string) ($_GET['q'] ?? ''));
 $category = trim((string) ($_GET['category'] ?? ''));

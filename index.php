@@ -38,6 +38,7 @@ if ($herb !== null) {
   <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body>
+<noscript><div class="noscript-banner">当前浏览器未启用 JavaScript，搜索、分类链接和详情页仍可使用，收藏与随机小测验需要开启脚本。</div></noscript>
 <div class="app-shell">
   <header class="topbar">
     <a class="brand" href="<?= e(page_url()) ?>" aria-label="返回本草索引首页">

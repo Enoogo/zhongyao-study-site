@@ -132,7 +132,13 @@
   document.querySelectorAll('[data-open-quiz]').forEach((button) => button.addEventListener('click', openQuiz));
   document.querySelectorAll('[data-close-quiz]').forEach((button) => button.addEventListener('click', closeQuiz));
   quizModal?.addEventListener('click', (event) => { if (event.target === quizModal) closeQuiz(); });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeQuiz(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeQuiz();
+    if (event.key === '/' && searchInput && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      event.preventDefault();
+      searchInput.focus();
+    }
+  });
 
   document.querySelector('[data-copy-link]')?.addEventListener('click', async (event) => {
     try {
