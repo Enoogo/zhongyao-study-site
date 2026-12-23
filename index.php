@@ -165,6 +165,14 @@ if ($herb !== null) {
     <section class="reference-box" id="about"><strong>资料说明</strong><br>本项目收录常用中药学习摘要，字段覆盖性味、归经、功效、主治、用法用量、配伍和注意事项。图片优先在联网时尝试从中文维基百科获取缩略图，未联网时使用项目内置的本草插画，因此拖到另一台 Windows PHP + Nginx 服务器也能正常显示。<br><br>
       延伸阅读：<a href="https://commons.wikimedia.org/wiki/Category:Plants_used_in_traditional_Chinese_medicine" target="_blank" rel="noopener">Wikimedia Commons 中药植物分类</a> · <a href="https://zh.wikipedia.org/wiki/中药" target="_blank" rel="noopener">中文维基百科“中药”</a>
     </section>
+    <section class="resource-section" aria-label="公开资料入口">
+      <div class="section-head"><div><h2>公开资料入口</h2><p>用于查图片、来源、药性和延伸文献</p></div><span class="tag">外部参考</span></div>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://herbaltcm.sn.polyu.edu.hk/sc" target="_blank" rel="noopener"><span class="resource-icon">图</span><span><strong>香港理工大学中药资料库</strong><small>常用中药图片、来源、性能、功用主治与安全性</small></span><b>↗</b></a>
+        <a class="resource-card" href="https://cintmed.cintcm.com/cintmed/html/zcy.jsp" target="_blank" rel="noopener"><span class="resource-icon">典</span><span><strong>中医药综合数据库</strong><small>药性、归经、功效、炮制、鉴别和相关文献索引</small></span><b>↗</b></a>
+        <a class="resource-card" href="https://commons.wikimedia.org/wiki/Category:Chinese_herbal_medicines" target="_blank" rel="noopener"><span class="resource-icon">像</span><span><strong>Wikimedia Commons 中药分类</strong><small>可继续查找公开授权或带署名要求的植物图片</small></span><b>↗</b></a>
+      </div>
+    </section>
   </main>
 <?php endif; ?>
 
