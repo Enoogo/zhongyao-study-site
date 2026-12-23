@@ -67,6 +67,7 @@ if ($herb !== null) {
         <div class="detail-actions">
           <button class="primary-btn" type="button" data-favorite-toggle="<?= e($herb['slug']) ?>">♡ 收藏药材</button>
           <button class="ghost-btn" type="button" data-copy-link>复制本页链接</button>
+          <button class="ghost-btn" type="button" data-print-page>打印资料</button>
         </div>
       </div>
     </section>

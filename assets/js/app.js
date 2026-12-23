@@ -141,4 +141,5 @@
       setTimeout(() => { event.currentTarget.textContent = '复制本页链接'; }, 1800);
     } catch (error) { showToast('当前浏览器不允许复制，请手动复制地址栏'); }
   });
+  document.querySelector('[data-print-page]')?.addEventListener('click', () => window.print());
 })();
