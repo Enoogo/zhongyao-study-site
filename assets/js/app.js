@@ -1,0 +1,128 @@
+(() => {
+  'use strict';
+
+  const storageKey = 'herbFavorites';
+  const readFavorites = () => {
+    try { return new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch (error) { return new Set(); }
+  };
+  const saveFavorites = (set) => localStorage.setItem(storageKey, JSON.stringify([...set]));
+  const favorites = readFavorites();
+  const toast = document.querySelector('[data-toast]');
+  let toastTimer;
+
+  const showToast = (message) => {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+  };
+
+  const paintFavorites = () => {
+    document.querySelectorAll('[data-favorite-toggle]').forEach((button) => {
+      const isFavorite = favorites.has(button.dataset.favoriteToggle);
+      button.classList.toggle('is-favorite', isFavorite);
+      if (button.classList.contains('card-favorite')) {
+        button.textContent = isFavorite ? '♥' : '♡';
+      } else {
+        button.textContent = isFavorite ? '♥ 已收藏' : '♡ 收藏药材';
+      }
+      button.setAttribute('aria-pressed', String(isFavorite));
+    });
+  };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-favorite-toggle]');
+    if (!button) return;
+    const slug = button.dataset.favoriteToggle;
+    if (favorites.has(slug)) { favorites.delete(slug); showToast('已从收藏中移除'); }
+    else { favorites.add(slug); showToast('已加入收藏'); }
+    saveFavorites(favorites);
+    paintFavorites();
+  });
+  paintFavorites();
+
+  const searchInput = document.querySelector('#herb-search');
+  const cards = [...document.querySelectorAll('[data-herb-card]')];
+  const resultCount = document.querySelector('[data-result-count]');
+  const emptyState = document.querySelector('[data-empty-state]');
+  const filterCards = () => {
+    if (!searchInput || cards.length === 0) return;
+    const query = searchInput.value.trim().toLocaleLowerCase('zh-CN');
+    let visible = 0;
+    cards.forEach((card) => {
+      const haystack = (card.dataset.search || '').toLocaleLowerCase('zh-CN');
+      const match = !query || haystack.includes(query);
+      card.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (resultCount) resultCount.textContent = visible;
+    if (emptyState) emptyState.style.display = visible ? 'none' : 'block';
+  };
+  searchInput?.addEventListener('input', filterCards);
+  filterCards();
+
+  const loadWikiImage = async (image) => {
+    if (!image || image.dataset.wikiLoaded === '1') return;
+    const title = image.dataset.wikiName;
+    if (!title) return;
+    image.dataset.wikiLoaded = '1';
+    try {
+      const endpoint = `https://zh.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=640&titles=${encodeURIComponent(title)}`;
+      const response = await fetch(endpoint, { credentials: 'omit' });
+      if (!response.ok) return;
+      const payload = await response.json();
+      const pages = payload?.query?.pages || {};
+      const page = Object.values(pages)[0];
+      const source = page?.thumbnail?.source;
+      if (source) {
+        image.src = source;
+        image.dataset.realImage = '1';
+      }
+    } catch (error) {
+      // Keep the bundled illustration when the server or browser is offline.
+    }
+  };
+  const wikiImages = [...document.querySelectorAll('img[data-wiki-name]')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { loadWikiImage(entry.target); instance.unobserve(entry.target); }
+      });
+    }, { rootMargin: '260px' });
+    wikiImages.forEach((image) => observer.observe(image));
+  } else { wikiImages.slice(0, 12).forEach(loadWikiImage); }
+
+  const quizModal = document.querySelector('[data-quiz-modal]');
+  const quizContent = document.querySelector('[data-quiz-content]');
+  let quizItems = [];
+  try { quizItems = JSON.parse(document.querySelector('#herb-data')?.textContent || '[]'); } catch (error) { quizItems = []; }
+  const categories = [...new Set(quizItems.map((item) => item.category))];
+  const shuffle = (list) => [...list].sort(() => Math.random() - .5);
+  const renderQuiz = () => {
+    if (!quizContent || quizItems.length === 0) return;
+    const herb = quizItems[Math.floor(Math.random() * quizItems.length)];
+    const options = shuffle([herb.category, ...shuffle(categories.filter((category) => category !== herb.category)).slice(0, 3)]);
+    quizContent.innerHTML = `<p class="quiz-question">${herb.name}的主要分类是哪一项？</p><div class="quiz-options">${options.map((option) => `<button class="quiz-option" type="button" data-answer="${option === herb.category}" data-next-quiz>${option}</button>`).join('')}</div><p class="quiz-feedback" style="min-height:24px;margin:14px 0 0;color:#50645b"></p>`;
+    quizContent.querySelectorAll('[data-next-quiz]').forEach((option) => option.addEventListener('click', () => {
+      const correct = option.dataset.answer === 'true';
+      quizContent.querySelectorAll('.quiz-option').forEach((item) => { item.disabled = true; if (item.dataset.answer === 'true') item.classList.add('correct'); });
+      if (!correct) option.classList.add('wrong');
+      quizContent.querySelector('.quiz-feedback').textContent = correct ? `回答正确。${herb.mnemonic}` : `再想一想。${herb.name}属于“${herb.category}”，${herb.actions}。`;
+      setTimeout(renderQuiz, 1700);
+    }));
+  };
+  const openQuiz = () => { if (!quizModal) return; renderQuiz(); quizModal.classList.add('is-open'); quizModal.setAttribute('aria-hidden', 'false'); };
+  const closeQuiz = () => { if (!quizModal) return; quizModal.classList.remove('is-open'); quizModal.setAttribute('aria-hidden', 'true'); };
+  document.querySelectorAll('[data-open-quiz]').forEach((button) => button.addEventListener('click', openQuiz));
+  document.querySelectorAll('[data-close-quiz]').forEach((button) => button.addEventListener('click', closeQuiz));
+  quizModal?.addEventListener('click', (event) => { if (event.target === quizModal) closeQuiz(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeQuiz(); });
+
+  document.querySelector('[data-copy-link]')?.addEventListener('click', async (event) => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      event.currentTarget.textContent = '已复制链接';
+      setTimeout(() => { event.currentTarget.textContent = '复制本页链接'; }, 1800);
+    } catch (error) { showToast('当前浏览器不允许复制，请手动复制地址栏'); }
+  });
+})();

@@ -1,0 +1,10 @@
+# 将此 location 合并到已有 server 块中。站点 root 由你的服务器配置决定，项目代码不写死本机路径。
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass 127.0.0.1:9000;
+}
