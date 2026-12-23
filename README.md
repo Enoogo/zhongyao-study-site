@@ -24,6 +24,7 @@
 ```text
 index.php              首页、检索、分类、药材详情
 api/herbs.php          中药资料 JSON 接口
+scripts/validate.php   数据字段与版本文件自检脚本
 includes/functions.php 公共函数与相对路径工具
 data/herbs.php         站内中药学习数据
 assets/herb-image.php  离线 SVG 本草示意图接口
@@ -42,4 +43,6 @@ assets/js/app.js       搜索、收藏、测验和维基图片增强
 ### 推送到 GitHub
 
 先在 GitHub 创建一个空仓库，然后在项目目录运行 `.\publish.ps1 -RemoteUrl "https://github.com/你的账号/你的仓库.git"`。脚本会读取 `VERSION`，创建对应的版本标签并推送到 `main`。如果 PowerShell 阻止脚本运行，可在当前窗口使用 `Set-ExecutionPolicy -Scope Process Bypass` 后重试。
+
+扩充 `data/herbs.php` 后，可以运行 `php scripts/validate.php` 检查字段完整性、slug 唯一性和版本文件。
 
