@@ -16,6 +16,8 @@ if ($herb !== null) {
         ? 'https://zh.wikipedia.org/wiki/' . rawurlencode($herb['wiki'])
         : 'https://zh.wikipedia.org/wiki/中药';
     $commonsUrl = 'https://commons.wikimedia.org/w/index.php?search=' . rawurlencode($herb['name']) . '&title=Special:MediaSearch&type=image';
+    $relatedHerbs = array_values(array_filter($herbs, static fn(array $item): bool => ($item['category'] ?? '') === ($herb['category'] ?? '') && ($item['slug'] ?? '') !== ($herb['slug'] ?? '')));
+    $relatedHerbs = array_slice($relatedHerbs, 0, 4);
 } else {
     $pageTitle = '本草索引｜中药学学习资料';
     $filteredHerbs = array_values(array_filter($herbs, static function (array $item) use ($query, $selectedCategory, $selectedMeridian): bool {
@@ -83,6 +85,19 @@ if ($herb !== null) {
     <div class="reference-box">资料定位为中药学复习摘要，便于建立知识框架。剂量、炮制、配伍和禁忌仍需结合教材、药典与临床辨证，不能替代医生处方。<br>
       <a href="<?= e($wikiUrl) ?>" target="_blank" rel="noopener">在中文维基百科查看 <?= e($herb['name']) ?> 的延伸条目 ↗</a> · <a href="<?= e($commonsUrl) ?>" target="_blank" rel="noopener">在 Wikimedia Commons 查找实物图片 ↗</a>
     </div>
+    <?php if ($relatedHerbs !== []): ?>
+      <section aria-label="同类药材推荐">
+        <div class="section-head"><div><h2>同类药材</h2><p>继续比较“<?= e($herb['category']) ?>”类常用药</p></div><span class="tag">横向辨析</span></div>
+        <div class="herb-grid related-grid">
+          <?php foreach ($relatedHerbs as $item): ?>
+            <article class="herb-card">
+              <div class="card-image"><a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>本草插画" data-wiki-name="<?= e($item['wiki'] ?: $item['name']) ?>"></a></div>
+              <div class="card-body"><div class="card-meta"><span class="badge"><?= e($item['category']) ?></span><span><?= e($item['temperature']) ?></span></div><div class="card-title"><h3><?= e($item['name']) ?></h3><span><?= e($item['pinyin']) ?></span></div><p class="card-summary"><?= e($item['actions']) ?></p><a class="card-link" href="<?= e(herb_url($item['slug'])) ?>">查看详情 →</a></div>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </section>
+    <?php endif; ?>
   </main>
 <?php else: ?>
   <main>
