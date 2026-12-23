@@ -15,6 +15,7 @@ if ($herb !== null) {
     $wikiUrl = $herb['wiki'] !== ''
         ? 'https://zh.wikipedia.org/wiki/' . rawurlencode($herb['wiki'])
         : 'https://zh.wikipedia.org/wiki/中药';
+    $commonsUrl = 'https://commons.wikimedia.org/w/index.php?search=' . rawurlencode($herb['name']) . '&title=Special:MediaSearch&type=image';
 } else {
     $pageTitle = '本草索引｜中药学学习资料';
     $filteredHerbs = array_values(array_filter($herbs, static function (array $item) use ($query, $selectedCategory, $selectedMeridian): bool {
@@ -79,7 +80,7 @@ if ($herb !== null) {
       <article class="info-panel full"><h2>记忆提要</h2><p class="mnemonic">“<?= e($herb['mnemonic']) ?>”</p></article>
     </section>
     <div class="reference-box">资料定位为中药学复习摘要，便于建立知识框架。剂量、炮制、配伍和禁忌仍需结合教材、药典与临床辨证，不能替代医生处方。<br>
-      <a href="<?= e($wikiUrl) ?>" target="_blank" rel="noopener">在中文维基百科查看 <?= e($herb['name']) ?> 的延伸条目 ↗</a>
+      <a href="<?= e($wikiUrl) ?>" target="_blank" rel="noopener">在中文维基百科查看 <?= e($herb['name']) ?> 的延伸条目 ↗</a> · <a href="<?= e($commonsUrl) ?>" target="_blank" rel="noopener">在 Wikimedia Commons 查找实物图片 ↗</a>
     </div>
   </main>
 <?php else: ?>
@@ -126,10 +127,10 @@ if ($herb !== null) {
       <?php endforeach; ?>
     </nav>
 
-    <div class="section-head"><div><h2>药材总览</h2><p>点击任意卡片查看完整学习资料</p></div><span class="tag">临床常用首批库 · <?= count($categories) ?> 类</span></div>
+    <div class="section-head"><div><h2>药材总览</h2><p>点击任意卡片查看完整学习资料</p></div><div class="section-tools"><label class="sr-only" for="sort-select">药材排序</label><select id="sort-select" class="sort-select" data-sort-select><option value="default">按药名排序</option><option value="pinyin">按拼音排序</option><option value="category">按功效分类</option></select><span class="tag">临床常用首批库 · <?= count($categories) ?> 类</span></div></div>
     <section class="herb-grid" data-herb-grid>
       <?php foreach ($filteredHerbs as $item): ?>
-        <article class="herb-card" data-herb-card data-search="<?= e(implode(' ', [$item['name'], $item['pinyin'], $item['latin'], $item['category'], $item['actions'], $item['indications']])) ?>" data-category="<?= e($item['category']) ?>">
+        <article class="herb-card" data-herb-card data-search="<?= e(implode(' ', [$item['name'], $item['pinyin'], $item['latin'], $item['category'], $item['actions'], $item['indications']])) ?>" data-category="<?= e($item['category']) ?>" data-name="<?= e($item['name']) ?>" data-pinyin="<?= e($item['pinyin']) ?>">
           <div class="card-image">
             <a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>本草插画" data-wiki-name="<?= e($item['wiki'] ?: $item['name']) ?>"></a>
             <button class="card-favorite" type="button" data-favorite-toggle="<?= e($item['slug']) ?>" aria-label="收藏<?= e($item['name']) ?>">♡</button>

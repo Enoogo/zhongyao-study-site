@@ -5,7 +5,9 @@
   const readFavorites = () => {
     try { return new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch (error) { return new Set(); }
   };
-  const saveFavorites = (set) => localStorage.setItem(storageKey, JSON.stringify([...set]));
+  const saveFavorites = (set) => {
+    try { localStorage.setItem(storageKey, JSON.stringify([...set])); } catch (error) { showToast('浏览器未允许本地收藏存储'); }
+  };
   const favorites = readFavorites();
   const toast = document.querySelector('[data-toast]');
   let toastTimer;
@@ -45,6 +47,18 @@
   const cards = [...document.querySelectorAll('[data-herb-card]')];
   const resultCount = document.querySelector('[data-result-count]');
   const emptyState = document.querySelector('[data-empty-state]');
+  const sortSelect = document.querySelector('[data-sort-select]');
+  const grid = document.querySelector('[data-herb-grid]');
+  const sortCards = () => {
+    if (!sortSelect || !grid || cards.length === 0) return;
+    const mode = sortSelect.value;
+    const sorted = [...cards].sort((a, b) => {
+      const left = mode === 'category' ? a.dataset.category : mode === 'pinyin' ? a.dataset.pinyin : a.dataset.name;
+      const right = mode === 'category' ? b.dataset.category : mode === 'pinyin' ? b.dataset.pinyin : b.dataset.name;
+      return (left || '').localeCompare(right || '', 'zh-CN');
+    });
+    sorted.forEach((card) => grid.insertBefore(card, emptyState));
+  };
   const filterCards = () => {
     if (!searchInput || cards.length === 0) return;
     const query = searchInput.value.trim().toLocaleLowerCase('zh-CN');
@@ -59,6 +73,8 @@
     if (emptyState) emptyState.style.display = visible ? 'none' : 'block';
   };
   searchInput?.addEventListener('input', filterCards);
+  sortSelect?.addEventListener('change', sortCards);
+  sortCards();
   filterCards();
 
   const loadWikiImage = async (image) => {
