@@ -16,12 +16,14 @@
 - 按功效分类、关键词检索、收藏、本地随机小测验
 - 每味药都有项目内置的 SVG 本草示意图。浏览器联网时会按需尝试加载中文维基百科缩略图，失败时继续使用本地示意图
 - 详情页提供中文维基百科和 Wikimedia Commons 延伸阅读入口
+- 提供 `api/herbs.php` JSON 接口，可按 `q`、`category`、`meridian` 和 `limit` 查询同一份资料
 - 响应式布局，手机和桌面浏览器均可使用
 
 ## 文件结构
 
 ```text
 index.php              首页、检索、分类、药材详情
+api/herbs.php          中药资料 JSON 接口
 includes/functions.php 公共函数与相对路径工具
 data/herbs.php         站内中药学习数据
 assets/herb-image.php  离线 SVG 本草示意图接口
