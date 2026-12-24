@@ -104,6 +104,22 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { padding: 7px 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink-soft); background: rgba(255,255,255,.45); font-size: 12px; }
 .detail-actions { display: flex; gap: 10px; margin-top: 20px; }
+.formula-hero { padding: 40px 0 28px; }
+.formula-kicker { display: flex; gap: 8px; margin-top: 22px; }
+.formula-hero h1 { margin: 17px 0 4px; font-family: "Noto Serif SC", serif; font-size: clamp(42px, 6vw, 70px); letter-spacing: -.06em; line-height: 1.08; }
+.formula-library-hero { padding: 38px clamp(24px, 5vw, 55px); margin: 28px 0 24px; border-radius: 28px; color: #fffdf7; background: linear-gradient(135deg, #183f36, #416d5b); box-shadow: var(--shadow); }
+.formula-library-hero h1 { margin: 8px 0 6px; font-family: "Noto Serif SC", serif; font-size: clamp(42px, 6vw, 66px); letter-spacing: -.06em; }
+.formula-library-hero p { max-width: 620px; margin: 0; color: rgba(255,253,247,.76); }
+.formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 42px; }
+.formula-card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 10px 24px rgba(47,57,45,.05); transition: transform .22s, box-shadow .22s; }
+.formula-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.formula-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--gold); }
+.formula-card h3 { margin: 18px 0 2px; font-family: "Noto Serif SC", serif; font-size: 24px; }
+.formula-card .pinyin { font-size: 12px; }
+.formula-card p:not(.pinyin) { min-height: 48px; margin: 13px 0; color: var(--ink-soft); font-size: 13px; }
+.formula-card small { color: var(--ink-soft); font-size: 11px; }
+.formula-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.formula-ingredients { color: var(--ink) !important; font-family: "Noto Serif SC", serif; font-size: 18px !important; }
 .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 36px; }
 .info-panel { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.56); }
 .info-panel h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-family: "Noto Serif SC", serif; font-size: 19px; }
@@ -148,6 +164,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .quiz-option.wrong { border-color: #b85d58; background: #fae9e7; }
 
 @media (max-width: 1060px) { .herb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 800px) { .hero, .detail-hero, .study-strip { grid-template-columns: 1fr; } .detail-image { min-height: 300px; } .herb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .app-shell { width: min(100% - 24px, 1240px); } .topbar { padding-top: 17px; } .top-actions .ghost-btn { display: none; } .hero h1 { font-size: 40px; } .hero-main { padding: 30px 24px; } .hero-side { padding: 22px; } .hero-stats { gap: 17px; } .herb-grid { grid-template-columns: 1fr; } .card-image { height: 210px; } .content-grid { grid-template-columns: 1fr; } .info-panel.full { grid-column: auto; } .footer { flex-direction: column; } .result-count { display: none; } .search-row { gap: 8px; } .section-head { align-items: start; flex-direction: column; } .section-tools { width: 100%; justify-content: space-between; } .resource-grid { grid-template-columns: 1fr; } }
-@media print { body { color: #111; background: #fff; } .topbar, .detail-actions, .back-link, .footer, .reference-box a, .toast, .modal { display: none !important; } .app-shell { width: 100%; } .detail-hero { grid-template-columns: 230px 1fr; gap: 20px; padding-top: 0; } .detail-image { min-height: 230px; box-shadow: none; } .detail-copy h1 { font-size: 48px; margin-top: 10px; } .content-grid { gap: 8px; } .info-panel { break-inside: avoid; box-shadow: none; border-color: #bbb; background: #fff; } .reference-box { margin-bottom: 0; color: #333; background: #fff; border: 1px solid #ccc; } }
+@media (max-width: 800px) { .hero, .detail-hero, .study-strip { grid-template-columns: 1fr; } .detail-image { min-height: 300px; } .herb-grid, .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .app-shell { width: min(100% - 24px, 1240px); } .topbar { padding-top: 17px; } .top-actions .ghost-btn { display: none; } .hero h1 { font-size: 40px; } .hero-main { padding: 30px 24px; } .hero-side { padding: 22px; } .hero-stats { gap: 17px; } .herb-grid, .formula-grid { grid-template-columns: 1fr; } .card-image { height: 210px; } .content-grid { grid-template-columns: 1fr; } .info-panel.full { grid-column: auto; } .footer { flex-direction: column; } .result-count { display: none; } .search-row { gap: 8px; } .section-head { align-items: start; flex-direction: column; } .section-tools { width: 100%; justify-content: space-between; } .resource-grid { grid-template-columns: 1fr; } }
+@media print { body { color: #111; background: #fff; } .topbar, .detail-actions, .back-link, .footer, .reference-box a, .toast, .modal { display: none !important; } .app-shell { width: 100%; } .detail-hero { grid-template-columns: 230px 1fr; gap: 20px; padding-top: 0; } .formula-hero { padding-top: 0; } .formula-library-hero { color: #111; background: #fff; box-shadow: none; padding: 0; } .detail-image { min-height: 230px; box-shadow: none; } .detail-copy h1, .formula-hero h1, .formula-library-hero h1 { font-size: 48px; margin-top: 10px; } .content-grid { gap: 8px; } .info-panel { break-inside: avoid; box-shadow: none; border-color: #bbb; background: #fff; } .reference-box { margin-bottom: 0; color: #333; background: #fff; border: 1px solid #ccc; } }

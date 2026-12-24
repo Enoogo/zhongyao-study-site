@@ -25,6 +25,46 @@ function herb_url(string $slug): string
     return page_url(['herb' => $slug]);
 }
 
+function formula_url(string $slug): string
+{
+    return page_url(['formula' => $slug]);
+}
+
+function find_formula(array $formulas, string $slug): ?array
+{
+    foreach ($formulas as $item) {
+        if (($item['slug'] ?? '') === $slug) {
+            return $item;
+        }
+    }
+    return null;
+}
+
+function related_formulas(string $formulaText, array $formulas): array
+{
+    $matches = [];
+    foreach ($formulas as $formula) {
+        if (($formula['name'] ?? '') !== '' && str_contains($formulaText, $formula['name'])) {
+            $matches[] = $formula;
+        }
+    }
+    return $matches;
+}
+
+function matches_formula(array $formula, string $query): bool
+{
+    if ($query === '') {
+        return true;
+    }
+    $haystack = implode(' ', [
+        $formula['name'] ?? '', $formula['pinyin'] ?? '', $formula['category'] ?? '',
+        $formula['source'] ?? '', $formula['ingredients'] ?? '', $formula['indications'] ?? '',
+        $formula['actions'] ?? '', $formula['compatibility'] ?? '',
+    ]);
+    $haystack = function_exists('mb_strtolower') ? mb_strtolower($haystack, 'UTF-8') : strtolower($haystack);
+    return str_contains($haystack, $query);
+}
+
 function find_herb(array $herbs, string $slug): ?array
 {
     foreach ($herbs as $item) {

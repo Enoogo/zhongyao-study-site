@@ -3,12 +3,16 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/functions.php';
 $herbs = require __DIR__ . '/data/herbs.php';
+$formulas = require __DIR__ . '/data/formulas.php';
 $categories = category_counts($herbs);
 $query = normalize_search((string) ($_GET['q'] ?? ''));
 $selectedCategory = trim((string) ($_GET['category'] ?? ''));
 $selectedMeridian = trim((string) ($_GET['meridian'] ?? ''));
 $selectedHerb = trim((string) ($_GET['herb'] ?? ''));
+$selectedFormula = trim((string) ($_GET['formula'] ?? ''));
+$showFormulaIndex = (string) ($_GET['view'] ?? '') === 'formulas';
 $herb = $selectedHerb !== '' ? find_herb($herbs, $selectedHerb) : null;
+$formula = $selectedFormula !== '' ? find_formula($formulas, $selectedFormula) : null;
 
 if ($herb !== null) {
     $pageTitle = $herb['name'] . '｜中药学学习资料';
@@ -18,6 +22,11 @@ if ($herb !== null) {
     $commonsUrl = 'https://commons.wikimedia.org/w/index.php?search=' . rawurlencode($herb['name']) . '&title=Special:MediaSearch&type=image';
     $relatedHerbs = array_values(array_filter($herbs, static fn(array $item): bool => ($item['category'] ?? '') === ($herb['category'] ?? '') && ($item['slug'] ?? '') !== ($herb['slug'] ?? '')));
     $relatedHerbs = array_slice($relatedHerbs, 0, 4);
+    $relatedFormulas = related_formulas((string) ($herb['formulas'] ?? ''), $formulas);
+} elseif ($formula !== null) {
+    $pageTitle = $formula['name'] . '｜方剂学习资料';
+} elseif ($showFormulaIndex) {
+    $pageTitle = '方剂库｜中药学学习资料';
 } else {
     $pageTitle = '本草索引｜中药学学习资料';
     $filteredHerbs = array_values(array_filter($herbs, static function (array $item) use ($query, $selectedCategory, $selectedMeridian): bool {
@@ -47,6 +56,7 @@ if ($herb !== null) {
     </a>
     <div class="top-actions">
       <?php if ($herb !== null): ?><a class="ghost-btn" href="<?= e(page_url()) ?>">返回药材库</a><?php endif; ?>
+      <a class="ghost-btn" href="<?= e(page_url(['view' => 'formulas'])) ?>">方剂库</a>
       <button class="icon-btn" type="button" data-open-quiz aria-label="打开随机小测验" title="随机小测验">✦</button>
     </div>
   </header>
@@ -80,7 +90,7 @@ if ($herb !== null) {
       <article class="info-panel"><h2>主治与应用</h2><p><?= e($herb['indications']) ?>。</p></article>
       <article class="info-panel"><h2>用法用量</h2><p><?= e($herb['dosage']) ?>。</p></article>
       <article class="info-panel"><h2>配伍思路</h2><p><?= e($herb['pairs']) ?>。</p></article>
-      <article class="info-panel"><h2>方剂关联</h2><p><?= e($herb['formulas']) ?>。</p></article>
+      <article class="info-panel"><h2>方剂关联</h2><p><?= e($herb['formulas']) ?>。</p><?php if ($relatedFormulas !== []): ?><div class="formula-links"><?php foreach ($relatedFormulas as $relatedFormula): ?><a class="tag" href="<?= e(formula_url($relatedFormula['slug'])) ?>"><?= e($relatedFormula['name']) ?> ↗</a><?php endforeach; ?></div><?php endif; ?></article>
       <article class="info-panel"><h2>炮制与饮片</h2><p><?= e($herb['processing']) ?></p></article>
       <article class="info-panel full"><h2>药材来源与基原</h2><p><?= e($herb['origin']) ?></p></article>
       <article class="info-panel full"><h2>现代药理摘要</h2><p><?= e($herb['pharmacology']) ?> 现代研究信息用于建立知识框架，不能替代药品说明书、药典或临床判断。</p></article>
@@ -103,6 +113,46 @@ if ($herb !== null) {
         </div>
       </section>
     <?php endif; ?>
+  </main>
+<?php elseif ($formula !== null): ?>
+  <main>
+    <section class="formula-hero">
+      <a class="back-link" href="<?= e(page_url(['view' => 'formulas'])) ?>">← 返回方剂库</a>
+      <div class="formula-kicker"><span class="badge"><?= e($formula['category']) ?></span><span class="tag">方剂学习卡</span></div>
+      <h1><?= e($formula['name']) ?></h1>
+      <div class="pinyin"><?= e($formula['pinyin']) ?> · 出自 <?= e($formula['source']) ?></div>
+      <p class="detail-intro">方剂学习重点是组成结构、主治证候和配伍逻辑。以下内容用于建立方剂学复习框架。</p>
+      <div class="detail-actions"><button class="primary-btn" type="button" data-copy-link>复制本页链接</button><button class="ghost-btn" type="button" data-print-page>打印方剂</button></div>
+    </section>
+    <section class="content-grid" aria-label="<?= e($formula['name']) ?>详细资料">
+      <article class="info-panel full"><h2>方剂组成</h2><p class="formula-ingredients"><?= e($formula['ingredients']) ?></p></article>
+      <article class="info-panel"><h2>主治证候</h2><p><?= e($formula['indications']) ?></p></article>
+      <article class="info-panel"><h2>功效</h2><p><?= e($formula['actions']) ?></p></article>
+      <article class="info-panel full"><h2>配伍信息</h2><p><?= e($formula['compatibility']) ?></p></article>
+      <article class="info-panel"><h2>煎服与制备</h2><p><?= e($formula['preparation']) ?></p></article>
+      <article class="info-panel"><h2>注意事项</h2><p><?= e($formula['cautions']) ?></p></article>
+      <article class="info-panel full"><h2>相关方剂</h2><p><?= e($formula['related']) ?></p></article>
+    </section>
+    <div class="reference-box">方剂组成与主治内容用于学习整理，不能替代处方。实际用药需要由执业医师根据证候、体质、合并用药和检验结果辨证决定。</div>
+  </main>
+<?php elseif ($showFormulaIndex): ?>
+  <main>
+    <section class="formula-library-hero">
+      <div class="eyebrow">FORMULA LIBRARY</div>
+      <h1>方剂库</h1>
+      <p>把药材之间的组合关系，放回主治证候和配伍逻辑中理解。</p>
+    </section>
+    <div class="section-head"><div><h2>常用方剂</h2><p>点击卡片查看组成、主治和配伍信息</p></div><span class="tag">共 <?= count($formulas) ?> 首</span></div>
+    <section class="formula-grid" aria-label="方剂列表">
+      <?php foreach ($formulas as $item): ?>
+        <a class="formula-card" href="<?= e(formula_url($item['slug'])) ?>">
+          <div class="formula-card-top"><span class="badge"><?= e($item['category']) ?></span><span>↗</span></div>
+          <h3><?= e($item['name']) ?></h3><p class="pinyin"><?= e($item['pinyin']) ?></p>
+          <p><?= e(first_sentence($item['indications'])) ?></p>
+          <small><?= e($item['source']) ?></small>
+        </a>
+      <?php endforeach; ?>
+    </section>
   </main>
 <?php else: ?>
   <main>

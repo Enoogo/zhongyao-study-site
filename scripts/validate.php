@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__);
 $herbs = require $root . '/data/herbs.php';
+$formulas = require $root . '/data/formulas.php';
 $required = [
     'slug', 'name', 'pinyin', 'latin', 'category', 'temperature', 'taste',
     'meridians', 'actions', 'indications', 'dosage', 'cautions', 'pairs',
@@ -24,6 +25,24 @@ foreach ($herbs as $index => $herb) {
     $slugs[$slug] = true;
 }
 
+$formulaRequired = [
+    'slug', 'name', 'pinyin', 'category', 'source', 'ingredients', 'indications',
+    'actions', 'compatibility', 'preparation', 'cautions', 'related',
+];
+$formulaSlugs = [];
+foreach ($formulas as $index => $formula) {
+    foreach ($formulaRequired as $field) {
+        if (!array_key_exists($field, $formula) || trim((string) $formula[$field]) === '') {
+            $errors[] = "formula {$index} missing {$field}";
+        }
+    }
+    $slug = (string) ($formula['slug'] ?? '');
+    if (isset($formulaSlugs[$slug])) {
+        $errors[] = "duplicate formula slug {$slug}";
+    }
+    $formulaSlugs[$slug] = true;
+}
+
 $versionPath = $root . '/VERSION';
 if (!is_file($versionPath) || trim((string) file_get_contents($versionPath)) === '') {
     $errors[] = 'VERSION file is missing or empty';
@@ -34,4 +53,4 @@ if ($errors !== []) {
     exit(1);
 }
 
-echo 'OK: ' . count($herbs) . ' herb records, ' . count($slugs) . ' unique slugs' . PHP_EOL;
+echo 'OK: ' . count($herbs) . ' herb records, ' . count($slugs) . ' unique herb slugs, ' . count($formulas) . ' formulas, ' . count($formulaSlugs) . ' unique formula slugs' . PHP_EOL;
