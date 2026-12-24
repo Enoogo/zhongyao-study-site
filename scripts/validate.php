@@ -6,7 +6,7 @@ $herbs = require $root . '/data/herbs.php';
 $required = [
     'slug', 'name', 'pinyin', 'latin', 'category', 'temperature', 'taste',
     'meridians', 'actions', 'indications', 'dosage', 'cautions', 'pairs',
-    'mnemonic', 'wiki',
+    'mnemonic', 'wiki', 'formulas', 'processing', 'origin', 'pharmacology',
 ];
 $errors = [];
 $slugs = [];

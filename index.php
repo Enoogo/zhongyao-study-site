@@ -80,6 +80,10 @@ if ($herb !== null) {
       <article class="info-panel"><h2>主治与应用</h2><p><?= e($herb['indications']) ?>。</p></article>
       <article class="info-panel"><h2>用法用量</h2><p><?= e($herb['dosage']) ?>。</p></article>
       <article class="info-panel"><h2>配伍思路</h2><p><?= e($herb['pairs']) ?>。</p></article>
+      <article class="info-panel"><h2>方剂关联</h2><p><?= e($herb['formulas']) ?>。</p></article>
+      <article class="info-panel"><h2>炮制与饮片</h2><p><?= e($herb['processing']) ?></p></article>
+      <article class="info-panel full"><h2>药材来源与基原</h2><p><?= e($herb['origin']) ?></p></article>
+      <article class="info-panel full"><h2>现代药理摘要</h2><p><?= e($herb['pharmacology']) ?> 现代研究信息用于建立知识框架，不能替代药品说明书、药典或临床判断。</p></article>
       <article class="info-panel full"><h2>注意事项</h2><p><?= e($herb['cautions']) ?>。</p></article>
       <article class="info-panel full"><h2>记忆提要</h2><p class="mnemonic">“<?= e($herb['mnemonic']) ?>”</p></article>
     </section>

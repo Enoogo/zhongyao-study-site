@@ -12,7 +12,7 @@
 
 ## 主要功能
 
-- 100 余味临床常用核心中药首批库，包含性味、归经、功效、主治、用量、配伍和注意事项，数据文件可继续追加
+- 140 余味临床常用核心中药首批库，包含性味、归经、功效、主治、用量、配伍、方剂、炮制、来源、现代药理和注意事项，数据文件可继续追加
 - 按功效分类、关键词检索、收藏、本地随机小测验
 - 每味药都有项目内置的 SVG 本草示意图。浏览器联网时会按需尝试加载中文维基百科缩略图，失败时继续使用本地示意图
 - 详情页提供中文维基百科和 Wikimedia Commons 延伸阅读入口
@@ -27,6 +27,7 @@ api/herbs.php          中药资料 JSON 接口
 scripts/validate.php   数据字段与版本文件自检脚本
 includes/functions.php 公共函数与相对路径工具
 data/herbs.php         站内中药学习数据
+data/herb_details.php  方剂、炮制、来源和现代药理扩展资料
 assets/herb-image.php  离线 SVG 本草示意图接口
 assets/css/app.css     样式
 assets/js/app.js       搜索、收藏、测验和维基图片增强
