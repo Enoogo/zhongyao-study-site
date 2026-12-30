@@ -79,6 +79,8 @@
 
   const loadWikiImage = async (image) => {
     if (!image || image.dataset.wikiLoaded === '1') return;
+    if (image.dataset.localImage === '1') return;
+    if (image.dataset.externalImage !== '1') return;
     const title = image.dataset.wikiName;
     if (!title) return;
     image.dataset.wikiLoaded = '1';
@@ -148,4 +150,28 @@
     } catch (error) { showToast('当前浏览器不允许复制，请手动复制地址栏'); }
   });
   document.querySelector('[data-print-page]')?.addEventListener('click', () => window.print());
+
+  const photoModal = document.querySelector('[data-photo-modal]');
+  const photoPreview = document.querySelector('[data-photo-preview]');
+  const photoCaption = document.querySelector('[data-photo-caption]');
+  const photoSource = document.querySelector('[data-photo-source]');
+  const closePhoto = () => {
+    if (!photoModal) return;
+    photoModal.classList.remove('is-open');
+    photoModal.setAttribute('aria-hidden', 'true');
+  };
+  document.querySelectorAll('[data-gallery-image]').forEach((button) => button.addEventListener('click', () => {
+    if (!photoModal || !photoPreview) return;
+    photoPreview.src = button.dataset.galleryImage || '';
+    photoPreview.alt = button.dataset.galleryCaption || '放大药材图片';
+    if (photoCaption) photoCaption.textContent = button.dataset.galleryCaption || '';
+    if (photoSource) {
+      photoSource.textContent = button.dataset.galleryCredit ? `查看来源与授权 · ${button.dataset.galleryCredit} ↗` : '查看来源与授权 ↗';
+      photoSource.href = button.dataset.gallerySource || button.dataset.galleryImage || '#';
+    }
+    photoModal.classList.add('is-open');
+    photoModal.setAttribute('aria-hidden', 'false');
+  }));
+  document.querySelector('[data-close-photo]')?.addEventListener('click', closePhoto);
+  photoModal?.addEventListener('click', (event) => { if (event.target === photoModal) closePhoto(); });
 })();

@@ -25,6 +25,47 @@ function herb_url(string $slug): string
     return page_url(['herb' => $slug]);
 }
 
+function herb_photo_library(): array
+{
+    static $library = null;
+    if ($library === null) {
+        $path = __DIR__ . '/../data/herb_photos.php';
+        $library = is_file($path) ? (require $path) : [];
+    }
+    return is_array($library) ? $library : [];
+}
+
+function herb_photos_for(array $herb): array
+{
+    $slug = (string) ($herb['slug'] ?? '');
+    $items = herb_photo_library()[$slug] ?? [];
+    return is_array($items) ? $items : [];
+}
+
+function photo_src(array $photo): string
+{
+    $file = basename((string) ($photo['file'] ?? ''));
+    return $file === '' ? asset('herb-image.php') : asset('images/herbs/' . rawurlencode($file));
+}
+
+function herb_has_photos(array $herb): bool
+{
+    return herb_photos_for($herb) !== [];
+}
+
+function formula_herbs(array $formula, array $herbs): array
+{
+    $matches = [];
+    $ingredients = (string) ($formula['ingredients'] ?? '');
+    foreach ($herbs as $herb) {
+        $name = (string) ($herb['name'] ?? '');
+        if ($name !== '' && str_contains($ingredients, $name)) {
+            $matches[] = $herb;
+        }
+    }
+    return $matches;
+}
+
 function formula_url(string $slug): string
 {
     return page_url(['formula' => $slug]);
@@ -111,6 +152,10 @@ function category_color(string $category): string
 
 function herb_image_src(array $herb): string
 {
+    $photos = herb_photos_for($herb);
+    if ($photos !== []) {
+        return photo_src($photos[0]);
+    }
     $slug = rawurlencode((string) ($herb['slug'] ?? 'herb'));
     $name = rawurlencode((string) ($herb['name'] ?? '中药'));
     $category = rawurlencode((string) ($herb['category'] ?? '中药'));

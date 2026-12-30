@@ -1,4 +1,10 @@
-# 将此 location 合并到已有 server 块中。站点 root 由你的服务器配置决定，项目代码不写死本机路径。
+# 将此片段合并到已有 server 块中。站点 root 由你的服务器配置决定，项目代码不写死本机路径。
+index index.php index.html;
+
+location ~ ^/(data|includes|scripts)/ {
+    deny all;
+}
+
 location / {
     try_files $uri $uri/ /index.php?$query_string;
 }

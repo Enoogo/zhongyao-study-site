@@ -26,6 +26,18 @@ $items = array_values(array_filter($herbs, static function (array $item) use ($q
 
 $total = count($items);
 $items = array_slice($items, 0, $limit);
+$items = array_map(static function (array $item): array {
+    $item['photo_count'] = count(herb_photos_for($item));
+    $item['photos'] = array_map(static fn(array $photo): array => [
+        'src' => photo_src($photo),
+        'role' => $photo['role'] ?? '',
+        'source_title' => $photo['source_title'] ?? '',
+        'source_url' => $photo['source_url'] ?? '',
+        'author' => $photo['author'] ?? '',
+        'license' => $photo['license'] ?? '',
+    ], herb_photos_for($item));
+    return $item;
+}, $items);
 
 echo json_encode([
     'meta' => [

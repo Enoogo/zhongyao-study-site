@@ -4,6 +4,7 @@ declare(strict_types=1);
 $root = dirname(__DIR__);
 $herbs = require $root . '/data/herbs.php';
 $formulas = require $root . '/data/formulas.php';
+$photoLibrary = require $root . '/data/herb_photos.php';
 $required = [
     'slug', 'name', 'pinyin', 'latin', 'category', 'temperature', 'taste',
     'meridians', 'actions', 'indications', 'dosage', 'cautions', 'pairs',
@@ -23,6 +24,15 @@ foreach ($herbs as $index => $herb) {
         $errors[] = "duplicate slug {$slug}";
     }
     $slugs[$slug] = true;
+    foreach (($photoLibrary[$slug] ?? []) as $photoIndex => $photo) {
+        $file = basename((string) ($photo['file'] ?? ''));
+        if ($file === '' || !is_file($root . '/assets/images/herbs/' . $file)) {
+            $errors[] = "herb {$slug} photo {$photoIndex} file missing";
+        }
+        if (trim((string) ($photo['license'] ?? '')) === '' || trim((string) ($photo['source_url'] ?? '')) === '') {
+            $errors[] = "herb {$slug} photo {$photoIndex} attribution incomplete";
+        }
+    }
 }
 
 $formulaRequired = [
@@ -53,4 +63,5 @@ if ($errors !== []) {
     exit(1);
 }
 
-echo 'OK: ' . count($herbs) . ' herb records, ' . count($slugs) . ' unique herb slugs, ' . count($formulas) . ' formulas, ' . count($formulaSlugs) . ' unique formula slugs' . PHP_EOL;
+$photoCount = array_sum(array_map('count', $photoLibrary));
+echo 'OK: ' . count($herbs) . ' herb records, ' . count($slugs) . ' unique herb slugs, ' . count($formulas) . ' formulas, ' . count($formulaSlugs) . ' unique formula slugs, ' . $photoCount . ' local photos' . PHP_EOL;

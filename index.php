@@ -20,11 +20,13 @@ if ($herb !== null) {
         ? 'https://zh.wikipedia.org/wiki/' . rawurlencode($herb['wiki'])
         : 'https://zh.wikipedia.org/wiki/中药';
     $commonsUrl = 'https://commons.wikimedia.org/w/index.php?search=' . rawurlencode($herb['name']) . '&title=Special:MediaSearch&type=image';
+    $herbPhotos = herb_photos_for($herb);
     $relatedHerbs = array_values(array_filter($herbs, static fn(array $item): bool => ($item['category'] ?? '') === ($herb['category'] ?? '') && ($item['slug'] ?? '') !== ($herb['slug'] ?? '')));
     $relatedHerbs = array_slice($relatedHerbs, 0, 4);
     $relatedFormulas = related_formulas((string) ($herb['formulas'] ?? ''), $formulas);
 } elseif ($formula !== null) {
     $pageTitle = $formula['name'] . '｜方剂学习资料';
+    $formulaHerbs = formula_herbs($formula, $herbs);
 } elseif ($showFormulaIndex) {
     $pageTitle = '方剂库｜中药学学习资料';
 } else {
@@ -65,7 +67,7 @@ if ($herb !== null) {
   <main>
     <section class="detail-hero">
       <div class="detail-image">
-        <img src="<?= e(herb_image_src($herb)) ?>" alt="<?= e($herb['name']) ?>本草插画" data-wiki-name="<?= e($herb['wiki'] ?: $herb['name']) ?>">
+        <img src="<?= e(herb_image_src($herb)) ?>" alt="<?= e($herb['name']) ?>药材图片" data-local-image="<?= $herbPhotos !== [] ? '1' : '0' ?>" data-wiki-name="<?= $herbPhotos === [] ? e($herb['wiki'] ?: $herb['name']) : '' ?>">
       </div>
       <div class="detail-copy">
         <a class="back-link" href="<?= e(page_url()) ?>">← 返回全部药材</a>
@@ -84,6 +86,23 @@ if ($herb !== null) {
         </div>
       </div>
     </section>
+
+    <?php if ($herbPhotos !== []): ?>
+      <section class="photo-gallery" aria-label="<?= e($herb['name']) ?>图片图谱">
+        <div class="section-head"><div><h2>图片图谱</h2><p>本地保存的饮片、原植物和药材照片，可离线查看</p></div><span class="tag"><?= count($herbPhotos) ?> 张图片</span></div>
+        <div class="photo-grid">
+          <?php foreach ($herbPhotos as $photo): ?>
+            <figure class="photo-card">
+              <button type="button" class="photo-button" data-gallery-image="<?= e(photo_src($photo)) ?>" data-gallery-caption="<?= e($photo['source_title'] ?? $herb['name']) ?>" data-gallery-credit="<?= e(($photo['author'] ?? '') . ' · ' . ($photo['license'] ?? '')) ?>" data-gallery-source="<?= e($photo['source_url'] ?? '') ?>">
+                <img loading="lazy" src="<?= e(photo_src($photo)) ?>" alt="<?= e($herb['name'] . ' ' . ($photo['role'] ?? '图片')) ?>">
+              </button>
+              <figcaption><span class="badge"><?= e($photo['role'] ?? '图片') ?></span><small><?= e($photo['source_title'] ?? '') ?></small><a href="<?= e($photo['source_url'] ?? '') ?>" target="_blank" rel="noopener">来源 ↗</a></figcaption>
+            </figure>
+          <?php endforeach; ?>
+        </div>
+        <p class="photo-license-note">图片已按来源页保留作者和许可信息。使用或再发布时请打开“来源”链接核对当前许可与署名要求。</p>
+      </section>
+    <?php endif; ?>
 
     <section class="content-grid" aria-label="<?= e($herb['name']) ?>详细资料">
       <article class="info-panel"><h2>功效要点</h2><p><?= e($herb['actions']) ?>。</p></article>
@@ -106,7 +125,7 @@ if ($herb !== null) {
         <div class="herb-grid related-grid">
           <?php foreach ($relatedHerbs as $item): ?>
             <article class="herb-card">
-              <div class="card-image"><a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>本草插画" data-wiki-name="<?= e($item['wiki'] ?: $item['name']) ?>"></a></div>
+              <div class="card-image"><a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>药材图片" data-local-image="<?= herb_has_photos($item) ? '1' : '0' ?>" data-wiki-name="<?= herb_has_photos($item) ? '' : e($item['wiki'] ?: $item['name']) ?>"></a></div>
               <div class="card-body"><div class="card-meta"><span class="badge"><?= e($item['category']) ?></span><span><?= e($item['temperature']) ?></span></div><div class="card-title"><h3><?= e($item['name']) ?></h3><span><?= e($item['pinyin']) ?></span></div><p class="card-summary"><?= e($item['actions']) ?></p><a class="card-link" href="<?= e(herb_url($item['slug'])) ?>">查看详情 →</a></div>
             </article>
           <?php endforeach; ?>
@@ -125,7 +144,7 @@ if ($herb !== null) {
       <div class="detail-actions"><button class="primary-btn" type="button" data-copy-link>复制本页链接</button><button class="ghost-btn" type="button" data-print-page>打印方剂</button></div>
     </section>
     <section class="content-grid" aria-label="<?= e($formula['name']) ?>详细资料">
-      <article class="info-panel full"><h2>方剂组成</h2><p class="formula-ingredients"><?= e($formula['ingredients']) ?></p></article>
+      <article class="info-panel full"><h2>方剂组成</h2><p class="formula-ingredients"><?= e($formula['ingredients']) ?></p><?php if ($formulaHerbs !== []): ?><div class="ingredient-herb-strip"><?php foreach ($formulaHerbs as $ingredientHerb): ?><a class="ingredient-herb" href="<?= e(herb_url($ingredientHerb['slug'])) ?>"><img src="<?= e(herb_image_src($ingredientHerb)) ?>" alt="<?= e($ingredientHerb['name']) ?>药材图片"><span><?= e($ingredientHerb['name']) ?></span></a><?php endforeach; ?></div><?php endif; ?></article>
       <article class="info-panel"><h2>主治证候</h2><p><?= e($formula['indications']) ?></p></article>
       <article class="info-panel"><h2>功效</h2><p><?= e($formula['actions']) ?></p></article>
       <article class="info-panel full"><h2>配伍信息</h2><p><?= e($formula['compatibility']) ?></p></article>
@@ -166,7 +185,7 @@ if ($herb !== null) {
       <div class="hero-side">
         <div class="daily-label"><span>今日药材 · <?= e(date('Y.m.d')) ?></span><span>随机推荐</span></div>
         <a class="daily-herb" href="<?= e(herb_url($dailyHerb['slug'])) ?>">
-          <span class="mini-illustration"><img src="<?= e(herb_image_src($dailyHerb)) ?>" alt="<?= e($dailyHerb['name']) ?>本草插画"></span>
+          <span class="mini-illustration"><img src="<?= e(herb_image_src($dailyHerb)) ?>" alt="<?= e($dailyHerb['name']) ?>药材图片" data-local-image="<?= herb_has_photos($dailyHerb) ? '1' : '0' ?>"></span>
           <span><h2><?= e($dailyHerb['name']) ?></h2><p><?= e($dailyHerb['pinyin']) ?> · <?= e($dailyHerb['category']) ?></p></span>
         </a>
         <div class="daily-tip">“<?= e($dailyHerb['mnemonic']) ?>”</div>
@@ -203,7 +222,7 @@ if ($herb !== null) {
       <?php foreach ($filteredHerbs as $item): ?>
         <article class="herb-card" data-herb-card data-search="<?= e(implode(' ', [$item['name'], $item['pinyin'], $item['latin'], $item['category'], $item['actions'], $item['indications']])) ?>" data-category="<?= e($item['category']) ?>" data-name="<?= e($item['name']) ?>" data-pinyin="<?= e($item['pinyin']) ?>">
           <div class="card-image">
-            <a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>本草插画" data-wiki-name="<?= e($item['wiki'] ?: $item['name']) ?>"></a>
+            <a href="<?= e(herb_url($item['slug'])) ?>" tabindex="-1"><img loading="lazy" src="<?= e(herb_image_src($item)) ?>" alt="<?= e($item['name']) ?>药材图片" data-local-image="<?= herb_has_photos($item) ? '1' : '0' ?>" data-wiki-name="<?= herb_has_photos($item) ? '' : e($item['wiki'] ?: $item['name']) ?>"></a>
             <button class="card-favorite" type="button" data-favorite-toggle="<?= e($item['slug']) ?>" aria-label="收藏<?= e($item['name']) ?>">♡</button>
           </div>
           <div class="card-body">
@@ -238,6 +257,14 @@ if ($herb !== null) {
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
     <div class="modal-top"><div><div class="eyebrow">QUICK REVIEW</div><h2 id="quiz-title">随机辨药小测验</h2></div><button class="icon-btn" type="button" data-close-quiz aria-label="关闭小测验">×</button></div>
     <div data-quiz-content></div>
+  </div>
+</div>
+<div class="photo-modal" data-photo-modal aria-hidden="true">
+  <div class="photo-modal-card" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="modal-top"><div><div class="eyebrow">IMAGE SOURCE</div><h2 id="photo-modal-title">药材图片</h2></div><button class="icon-btn" type="button" data-close-photo aria-label="关闭图片">×</button></div>
+    <img class="photo-preview" data-photo-preview alt="放大药材图片">
+    <p class="photo-preview-caption" data-photo-caption></p>
+    <a class="photo-preview-credit" data-photo-source target="_blank" rel="noopener">查看来源与授权 ↗</a>
   </div>
 </div>
 <div class="toast" data-toast role="status" aria-live="polite"></div>
