@@ -20,6 +20,7 @@
 - 提供 `api/herbs.php` JSON 接口，可按 `q`、`category`、`meridian` 和 `limit` 查询同一份资料
 - 提供独立方剂库、方剂详情页和 `api/formulas.php` JSON 接口
 - 药材详情页提供本地图片图谱和放大查看，方剂详情页展示组成药材图片
+- 界面采用 Material Design 3，图标使用项目内置 Material Symbols，解释性文字通过 info 图标按需展开
 - 响应式布局，手机和桌面浏览器均可使用
 
 ## 文件结构
@@ -36,6 +37,8 @@ data/herbs.php         站内中药学习数据
 data/herb_details.php  方剂、炮制、来源和现代药理扩展资料
 data/herb_photos.php   本地图片、作者、许可和来源索引
 assets/images/herbs/   随项目部署的本地药材图片
+assets/fonts/          本地 Material Symbols 字体
+HANDOVER.md            后续代理的界面和部署交接规则
 assets/herb-image.php  离线 SVG 本草示意图接口
 assets/css/app.css     样式
 assets/js/app.js       搜索、收藏、测验和维基图片增强
@@ -43,7 +46,7 @@ assets/js/app.js       搜索、收藏、测验和维基图片增强
 
 ## 资料与使用边界
 
-内容是面向学习的整理摘要，用于建立中药学知识框架。剂量、炮制、配伍、禁忌和临床应用仍应以教材、药典和执业医师辨证为准，不能替代诊断或处方。本地图片主要来自 Wikimedia Commons 和 iNaturalist 的开放许可条目，页面保存作者、许可和来源链接。外部图片的版权与署名以原页面说明为准。
+内容是面向学习的整理摘要，用于建立中药学知识框架。剂量、炮制、配伍、禁忌和临床应用仍应以教材、药典和执业医师辨证为准，不能替代诊断或处方。本地图片主要来自 Wikimedia Commons 和 iNaturalist 的开放许可条目，页面保存作者、许可和来源链接。Material Symbols 字体按其开源许可随项目提供。外部图片和字体的版权与署名以原页面说明为准。
 
 ## 版本迭代
 

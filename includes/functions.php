@@ -6,6 +6,11 @@ function e(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function info_button(string $text, string $label = '查看说明'): string
+{
+    return '<button class="info-trigger" type="button" data-info-text="' . e($text) . '" aria-label="' . e($label) . '" aria-expanded="false"><span class="material-symbols-outlined">info</span></button>';
+}
+
 function asset(string $path): string
 {
     return './assets/' . ltrim($path, '/');

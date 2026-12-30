@@ -25,14 +25,30 @@
       const isFavorite = favorites.has(button.dataset.favoriteToggle);
       button.classList.toggle('is-favorite', isFavorite);
       if (button.classList.contains('card-favorite')) {
-        button.textContent = isFavorite ? '♥' : '♡';
+        button.innerHTML = `<span class="material-symbols-outlined">${isFavorite ? 'favorite' : 'favorite_border'}</span><span class="sr-only">${isFavorite ? '已收藏' : '收藏药材'}</span>`;
       } else {
-        button.textContent = isFavorite ? '♥ 已收藏' : '♡ 收藏药材';
+        button.innerHTML = `<span class="material-symbols-outlined">${isFavorite ? 'favorite' : 'favorite_border'}</span>${isFavorite ? '已收藏' : '收藏药材'}`;
       }
       button.setAttribute('aria-pressed', String(isFavorite));
     });
   };
   document.addEventListener('click', (event) => {
+    const info = event.target.closest('[data-info-text]');
+    if (info) {
+      event.preventDefault();
+      event.stopPropagation();
+      const current = info.parentElement?.querySelector(':scope > .info-popover');
+      document.querySelectorAll('.info-popover').forEach((item) => item.remove());
+      document.querySelectorAll('[data-info-text]').forEach((item) => item.setAttribute('aria-expanded', 'false'));
+      if (current) return;
+      const popover = document.createElement('div');
+      popover.className = 'info-popover';
+      popover.setAttribute('role', 'status');
+      popover.textContent = info.dataset.infoText || '';
+      info.parentElement?.appendChild(popover);
+      info.setAttribute('aria-expanded', 'true');
+      return;
+    }
     const button = event.target.closest('[data-favorite-toggle]');
     if (!button) return;
     const slug = button.dataset.favoriteToggle;
@@ -40,6 +56,11 @@
     else { favorites.add(slug); showToast('已加入收藏'); }
     saveFavorites(favorites);
     paintFavorites();
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-info-text]') || event.target.closest('.info-popover')) return;
+    document.querySelectorAll('.info-popover').forEach((item) => item.remove());
+    document.querySelectorAll('[data-info-text]').forEach((item) => item.setAttribute('aria-expanded', 'false'));
   });
   paintFavorites();
 
@@ -145,8 +166,8 @@
   document.querySelector('[data-copy-link]')?.addEventListener('click', async (event) => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      event.currentTarget.textContent = '已复制链接';
-      setTimeout(() => { event.currentTarget.textContent = '复制本页链接'; }, 1800);
+      event.currentTarget.innerHTML = '<span class="material-symbols-outlined">check</span>已复制链接';
+      setTimeout(() => { event.currentTarget.innerHTML = '<span class="material-symbols-outlined">content_copy</span>复制链接'; }, 1800);
     } catch (error) { showToast('当前浏览器不允许复制，请手动复制地址栏'); }
   });
   document.querySelector('[data-print-page]')?.addEventListener('click', () => window.print());
@@ -166,7 +187,7 @@
     photoPreview.alt = button.dataset.galleryCaption || '放大药材图片';
     if (photoCaption) photoCaption.textContent = button.dataset.galleryCaption || '';
     if (photoSource) {
-      photoSource.textContent = button.dataset.galleryCredit ? `查看来源与授权 · ${button.dataset.galleryCredit} ↗` : '查看来源与授权 ↗';
+      photoSource.innerHTML = `${button.dataset.galleryCredit ? `查看来源与授权 · ${button.dataset.galleryCredit}` : '查看来源与授权'} <span class="material-symbols-outlined">open_in_new</span>`;
       photoSource.href = button.dataset.gallerySource || button.dataset.galleryImage || '#';
     }
     photoModal.classList.add('is-open');

@@ -73,3 +73,10 @@
 - 修正 `nginx.conf.example`，增加首页设置和数据目录访问保护
 - 本地启动脚本自动寻找可用端口，避免占用已有开发服务
 - 已用 Windows Nginx 1.30.9 和 PHP-CGI 测试根目录、子目录、PHP 首页及静态首页
+
+## v0.7.0 · Material Design 3 界面
+
+- 全站切换为 Material Design 3 的颜色、表面层级、形状和按钮样式
+- 图标统一使用项目内置 Material Symbols Outlined
+- 解释性文字改为点击 info 图标后显示的说明气泡
+- 新增 `HANDOVER.md`，固定后续代理的界面、图标和说明文字规则
