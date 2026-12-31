@@ -1,23 +1,38 @@
 param(
-    [Parameter(Mandatory = $true)]
     [string]$RemoteUrl,
     [string]$Version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'VERSION')).Trim()
 )
-
-# Run this from the copied project folder after creating an empty GitHub repository.
-# No local absolute path is stored in the repository or remote configuration.
-$projectRoot = (Resolve-Path $PSScriptRoot).Path
-Push-Location $projectRoot
+$ErrorActionPreference='Stop'
+$projectRoot=(Resolve-Path $PSScriptRoot).Path
+function Invoke-ProjectGit {
+    & git -c "safe.directory=$($projectRoot.Replace('\','/'))" @args
+    if ($LASTEXITCODE -ne 0) {throw "Git command failed ($LASTEXITCODE)"}
+}
+Push-Location -LiteralPath $projectRoot
 try {
-    git -c safe.directory=$projectRoot init
-    git -c safe.directory=$projectRoot add .
-    git -c safe.directory=$projectRoot commit -m "release: v$Version"
-    if (-not (git -c safe.directory=$projectRoot remote)) {
-        git -c safe.directory=$projectRoot remote add origin $RemoteUrl
+    if ($Version -notmatch '^\d+\.\d+\.\d+$' -or $Version -ne (Get-Content VERSION -Raw).Trim()) { throw 'Version mismatch' }
+    & php scripts/validate.php
+    if ($LASTEXITCODE -ne 0) { throw 'Validation failed' }
+    & node --check assets/js/app.js
+    if ($LASTEXITCODE -ne 0) { throw 'JavaScript check failed' }
+    foreach ($p in Get-ChildItem index.php,api,includes,data,scripts -File -Filter '*.php') {
+        & php -l $p.FullName
+        if ($LASTEXITCODE -ne 0) { throw 'PHP check failed' }
     }
-    git -c safe.directory=$projectRoot branch -M main
-    git -c safe.directory=$projectRoot tag -a "v$Version" -m "Release v$Version" -f
-    git -c safe.directory=$projectRoot push -u origin main --tags
+    if ((Invoke-ProjectGit branch --show-current) -ne 'main') {throw 'Expected main branch'}
+    if (Invoke-ProjectGit status --porcelain) {throw 'Review and commit intended changes before publishing'}
+    if ($RemoteUrl) {
+        if ($RemoteUrl -notmatch '^https://github\.com/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$') {throw 'Expected a GitHub HTTPS repository URL'}
+        $dest=$RemoteUrl
+    } else {$dest='origin'}
+    $tag="v$Version"
+    if (Invoke-ProjectGit tag --list $tag) {
+        if ((Invoke-ProjectGit rev-list -1 $tag) -ne (Invoke-ProjectGit rev-parse HEAD)) {throw 'Tag belongs to another commit'}
+    } else {
+        Invoke-ProjectGit tag -a $tag -m "Release $tag"
+    }
+    Invoke-ProjectGit push --atomic $dest HEAD:refs/heads/main "refs/tags/$tag"
+    Invoke-ProjectGit ls-remote $dest refs/heads/main "refs/tags/$tag^{}"
 } finally {
     Pop-Location
 }

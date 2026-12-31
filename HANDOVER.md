@@ -1,37 +1,26 @@
-# 本草索引交接说明
+# 本草索引维护交接
 
-## 当前版本
+开始前核对 VERSION、CHANGELOG.md、当前分支和未提交修改。保留已有用户改动。
 
-版本由 `VERSION` 维护。项目是纯 PHP + 原生 JavaScript + CSS，部署时由 Nginx 转发 PHP 请求。应用内部不保存本机盘符，PHP 使用 `__DIR__` 定位项目内文件，页面链接使用相对路径。
+## 持续生效的界面约定
 
-## 设计规则
+- 界面沿用 Material Design 3，默认主题为 Amber 琥珀色。左上角使用本地书页草芽标志 `assets/mark.png`，品牌原图存于 `assets/brand.png`。不要恢复旧“本”字方块。
+- 交互图标一律通过 `icon()` 使用内置 Material Symbols Outlined。不要用 Unicode 箭头、爱心、星号、汉字或自绘 SVG 替代图标。增加图标时先核对 WOFF2 子集是否包含所需字形。
+- **所有新增的说明、帮助、教程、版权提示和使用边界默认隐藏。原位置只放一个 Material Symbols 的 info 按钮。** 首选 `info_button($text, $label)`，它输出原生 details 和 summary，点击展开，支持键盘、再次点击、外部点击和 Esc 关闭。无需 JS 也能展开。复杂图片署名放在带 info 图标的折叠面板。交互控件之间不能嵌套。
+- 药材名、性味归经、功效、来源、禁忌、方剂组成、主治、配伍、歌诀等学习内容直接读，危险提示不得因收起说明而消失。页面不要出现学习进度、已掌握或学习记录。
+- 首屏不再放介绍大卡片，原文和统计收在左上角品牌旁的 info。今日内容包含一味药和一首方，默认按北京时间每日轮换，手动换组不刷新列表。
+- 药材卡片整块非图片区进入详情，包括拼音、标签、文字和空白。不要增加“查看详情”字样。图片进入本地图册，图片角上的收藏按钮只切换收藏。药材列表、同类药和方剂组成卡使用相同交互，不能靠一个包住按钮的大链接实现。
 
-- 整个界面使用 Material Design 3 的颜色、表面层级、圆角和按钮形态。
-- 所有界面图标使用项目内的 Material Symbols Outlined 字体，字体文件在 `assets/fonts/`。
-- 解释性文字默认隐藏。需要解释时使用一个 Material Symbols `info` 图标按钮，文字放在 `data-info-text`，点击后显示 `.info-popover`。
-- 以后新增的帮助文案、资料说明、功能提示、版权说明和使用边界都必须遵守上一条规则。
-- 药材事实、方剂组成、主治、炮制、来源和注意事项属于学习资料内容，可以直接展示。说明这些内容的补充文字仍使用 `info` 图标。
-- 新增图标不要使用 Unicode 箭头、星号、爱心、关闭符号或手工 SVG。使用 Material Symbols，例如 `info`、`open_in_new`、`arrow_back`、`favorite`、`favorite_border`、`close`。
+## 内容和素材
 
-## 图片规则
+- `data/catalog.json` 是药材事实库，`data/formula_records.php` 是方剂库。药材、方剂和接口都通过 `data/herb_details.php` 读取。组成按顿号切分，通过 `ingredient_labels()` 明确映射。保留原方药名与炮制名，严禁子串猜测、按功效类别批量关联或与旧的分类示例混用。
+- `data/verses.json` 以正式中文名为键。药诀两句七言，方歌四句七言，须符合功效和本条组成。不得冒充古籍原文。歌诀、检索内容和署名均作纯文本处理。
+- 每味药至少一张与本味相符且有来源的本地图。没有图不得发布该条，不接受通用 SVG、任意同名搜索首图、空图或远程占位。先审图，再写入 `data/photos.json`，按角色注明饮片、基原、标本或图谱。逐图保留作者、许可、许可链接和源页。相同基原可共用图，禁止把植物照片标成饮片。首图更改后补齐 `assets/images/thumbs/`。
+- 比对基原、药用部位、炮制、毒性和别名。区别研究主题与临床结论，未核实的剂量不得补猜。资料更新后同步审核参考页码、异名和已收录文献。
 
-- 本地图库在 `assets/images/herbs/`，索引在 `data/herb_photos.php`。
-- 每条图片记录必须保留作者、许可和来源链接。
-- 新图加入前确认许可允许再使用，并运行 `php scripts/validate.php`。
-- 无本地图片的药材继续使用本地 SVG 兜底，避免自动替换成同名但不确定的远程图片。
+## 部署与发布
 
-## 部署规则
-
-- `index.html` 用相对脚本跳转到 `index.php`，兼容 Nginx 只把 `index.html` 设为首页的旧配置。
-- `nginx.conf.example` 要和站点现有 `server` 块合并，站点 `root` 和 `fastcgi_pass` 由服务器配置决定。
-- `start-local.bat` 只用于本机预览。它会从 8099 开始寻找空闲端口，不参与服务器部署。
-
-## 发布前检查
-
-```text
-php scripts/validate.php
-php -l index.php
-node --check assets/js/app.js
-```
-
-还要用 PHP 内置服务器和 Windows Nginx + PHP-CGI 访问首页、药材详情、方剂详情、API、图片和默认首页入口。
+- 服务器只需要 Windows Nginx 和 PHP FastCGI。PHP 的文件定位以 __DIR__ 为基准，URL 使用相对路径，不能保存本机盘符。保持 `index.html` 兼容入口和子目录深链。Windows 双击入口 `start-local.bat` 使用 ASCII 与 CRLF，测试时加 `--test` 跳过自动开浏览器。不得停止已有用户服务。
+- 执行 PHP 全目录语法检查、`php scripts/validate.php`、`node --check assets/js/app.js` 和 `git diff --check`。检查所有药材、方剂详情和两组 API，验证图片解码、子目录、info 气泡、窄屏导航、图片和卡片热区、收藏、检索、换组与打印。
+- 递增版本并更新文档后运行 `./scripts/package.ps1`。检验从压缩包解压后按站点根和子目录运行。只发布验证过的文件，不上传本机配置、临时下载、日志、凭据或用户文件。使用明确的 Git 分支和不可变标签，避免强推。
+- 后续版本统一推送到用户指定的 [Enoogo/zhongyao-study-site](https://github.com/Enoogo/zhongyao-study-site/) 的 `main` 分支。直接在该仓库更新文件和版本标签，无需为每版另建仓库。

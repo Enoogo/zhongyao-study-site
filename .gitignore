@@ -1,0 +1,7 @@
+/tmp/
+/logs/
+/dist/
+/.qa/
+*.log
+*.local.ini
+Thumbs.db
