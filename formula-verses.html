@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffbf24">
+  <meta name="description" content="本草索引 · 中药图鉴、方剂组成与配伍、药性歌诀和方歌">
+  <title>歌诀集 · 本草索引</title>
+  <link rel="icon" type="image/png" href="./assets/mark.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/material-symbols.woff2">
+  <link rel="stylesheet" href="./assets/fonts/material-symbols-local.css?v=0.9.0">
+  <link rel="stylesheet" href="./assets/css/app.css?v=0.9.0">
+  <noscript><style>.utilities,.save,[data-copy],[data-print],[data-copy-link],[data-clear]{display:none!important}</style></noscript>
+      <script defer src="./assets/pages/catalog.js?v=0.9.0"></script>
+    <script defer src="./assets/pages/rows.js?v=0.9.0"></script>    <script defer src="./assets/js/pages.js?v=0.9.0"></script>
+    <script defer src="./assets/js/app.js?v=0.9.0"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="wrap appbar-row">
+      <div class="brand-group">
+        <a href="./index.html" class="brand" aria-label="本草索引首页">
+          <img src="./assets/mark.png" alt="" width="46" height="46"><strong>本草索引</strong>
+        </a>
+        <details class="hint"><summary class="info-trigger" aria-label="关于本草索引"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">把每一味中药，学成一张清晰的地图。本草索引面向中西医临床医学专业，按 28 类功效整理了 368 味药、26 首方剂、996 张本地图片、368 首药诀和 26 首教材方歌。可查性味归经、功效主治、配伍、炮制、药用部位和文献。站内资源采用相对路径。本资料只供学习，不能代替诊断、处方或药材鉴定。</span></details>      </div>
+      <nav class="tabs" aria-label="主导航">
+              <a href="./index.html" ><span class="material-symbols-outlined" aria-hidden="true">spa</span><span>药材库</span></a>
+              <a href="./formulas.html" ><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><span>方剂库</span></a>
+              <a href="./herb-verses.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span><span>歌诀集</span></a>
+            </nav>
+      <div class="utilities">
+        <button type="button" class="text-btn" data-saved aria-label="我的收藏"><span class="material-symbols-outlined" aria-hidden="true">favorite</span><span>收藏</span></button>
+        <button type="button" class="chip" data-quiz aria-label="随机小测"><span class="material-symbols-outlined" aria-hidden="true">quiz</span><span>小测</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="library" data-size="24" data-unit="首" aria-label="歌诀集">
+  <div class="library-bar">
+    <div class="section-title">
+      <h1>歌诀集</h1><details class="hint"><summary class="info-trigger" aria-label="歌诀集说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">药诀为本站原创助记。方歌仅收录李冀、左铮云主编的《方剂学》（十四五）中的对应原文，未找到的不补写。可搜索歌诀中的字词，点击名称回到原条目。</span></details>    </div>
+        <nav class="segmented" aria-label="歌诀分类">
+      <a  href="./herb-verses.html">药诀 368</a>
+      <a aria-current="page" href="./formula-verses.html">方歌 26</a>
+    </nav>
+        <form class="filters" id="filters" action="./formula-verses.html" method="get">
+            <div class="search-field">
+        <button type="submit" aria-label="搜索" class="circle"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+        <input name="q" aria-label="搜索歌诀集" id="herb-search" placeholder="搜索名称、歌诀" type="search" maxlength="96" value="" autocomplete="off">
+        <button class="circle" type="button" aria-label="清空搜索" data-clear hidden><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <label class="select-box">
+        <select name="category" aria-label="功效分类">
+        <option value="">全部分类</option>
+                  <option value="补气剂" >补气剂 (2)</option>
+                  <option value="补血剂" >补血剂 (2)</option>
+                  <option value="补益剂" >补益剂 (2)</option>
+                  <option value="补阴剂" >补阴剂 (1)</option>
+                  <option value="补阳剂" >补阳剂 (1)</option>
+                  <option value="解表剂" >解表剂 (3)</option>
+                  <option value="和解剂" >和解剂 (2)</option>
+                  <option value="清热剂" >清热剂 (1)</option>
+                  <option value="泻下剂" >泻下剂 (1)</option>
+                  <option value="祛湿剂" >祛湿剂 (3)</option>
+                  <option value="祛风湿剂" >祛风湿剂 (1)</option>
+                  <option value="祛痰剂" >祛痰剂 (2)</option>
+                  <option value="安神剂" >安神剂 (1)</option>
+                  <option value="活血剂" >活血剂 (2)</option>
+                  <option value="平肝息风剂" >平肝息风剂 (1)</option>
+                  <option value="消食剂" >消食剂 (1)</option>
+                </select><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>      </label>
+            <label class="select-box">
+        <select name="sort" aria-label="排序" data-sort-select>
+                      <option value="" selected>推荐排序</option>
+                      <option value="pinyin" >按拼音</option>
+                      <option value="category" >按分类</option>
+                      <option value="name" >按方名</option>
+                  </select><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>      </label>
+      <noscript><button class="filled">筛选</button></noscript>
+    </form>
+  </div>
+  <div id="results" aria-busy="false">
+    <div class="result-top"><span role="status" data-result-count>共 26 首</span>
+          </div>
+          <div class="verse-grid">
+            <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-sijunzi-tang.html">四君子汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补气剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第一节补气剂 · 四君子汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="四君子汤 · 四君子汤中和义，参术茯苓甘草比，
+益以夏陈名六君，祛痰补气阳虚饵，
+除却半夏名异功，或加香砂胃寒使。" aria-label="复制四君子汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>四君子汤中和义，参术茯苓甘草比，</span><span>益以夏陈名六君，祛痰补气阳虚饵，</span><span>除却半夏名异功，或加香砂胃寒使。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-buzhongyiqi-tang.html">补中益气汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补气剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第一节补气剂 · 补中益气汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="补中益气汤 · 补中益气芪术陈，升柴参草当归身，
+虚劳内伤功独擅，亦治阳虚外感因。" aria-label="复制补中益气汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>补中益气芪术陈，升柴参草当归身，</span><span>虚劳内伤功独擅，亦治阳虚外感因。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-siwu-tang.html">四物汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补血剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第二节补血剂 · 四物汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="四物汤 · 四物地芍与归芎，血家百病此方通，
+八珍合入四君子，气血双疗功独崇，
+再加黄芪与肉桂，十全大补补方雄。" aria-label="复制四物汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>四物地芍与归芎，血家百病此方通，</span><span>八珍合入四君子，气血双疗功独崇，</span><span>再加黄芪与肉桂，十全大补补方雄。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-danggui-buxue-tang.html">当归补血汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补血剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第二节补血剂 · 当归补血汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="当归补血汤 · 当归补血有奇功，归少芪多力最雄，
+更有芪防同白术，别名止汗玉屏风。" aria-label="复制当归补血汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>当归补血有奇功，归少芪多力最雄，</span><span>更有芪防同白术，别名止汗玉屏风。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-guipi-tang.html">归脾汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补益剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第二节补血剂 · 归脾汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="归脾汤 · 归脾汤用术参芪，归草茯神远志随，
+酸枣木香龙眼肉，煎加姜枣益心脾，
+怔忡健忘俱可却，肠风崩漏总能医。" aria-label="复制归脾汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>归脾汤用术参芪，归草茯神远志随，</span><span>酸枣木香龙眼肉，煎加姜枣益心脾，</span><span>怔忡健忘俱可却，肠风崩漏总能医。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-liuwei-dihuang-wan.html">六味地黄丸<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补阴剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第四节补阴剂 · 六味地黄丸【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="六味地黄丸 · 六味地黄益肾肝，茱薯丹泽地苓专，
+阴虚火旺加知柏，养肝明目杞菊煎，
+若加五味成都气，再入麦冬长寿丸。" aria-label="复制六味地黄丸歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>六味地黄益肾肝，茱薯丹泽地苓专，</span><span>阴虚火旺加知柏，养肝明目杞菊煎，</span><span>若加五味成都气，再入麦冬长寿丸。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-jinkui-shenqi-wan.html">金匮肾气丸<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">补阳剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第八章补益剂 · 第五节补阳剂 · 肾气丸【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="金匮肾气丸 · 《金匮》肾气治肾虚，地黄山药及山萸，
+丹皮苓泽加桂附，引火归原热下趋。" aria-label="复制金匮肾气丸歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>《金匮》肾气治肾虚，地黄山药及山萸，</span><span>丹皮苓泽加桂附，引火归原热下趋。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-mahuang-tang.html">麻黄汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">解表剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第一章解表剂 · 第一节辛温解表剂 · 麻黄汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="麻黄汤 · 麻黄汤中用桂枝，杏仁甘草四般施，
+发热恶寒头项痛，伤寒服此汗淋漓。" aria-label="复制麻黄汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>麻黄汤中用桂枝，杏仁甘草四般施，</span><span>发热恶寒头项痛，伤寒服此汗淋漓。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-guizhi-tang.html">桂枝汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">解表剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第一章解表剂 · 第一节辛温解表剂 · 桂枝汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="桂枝汤 · 桂枝汤治太阳风，芍药甘草姜枣同，
+解肌发表调营卫，汗出恶风此方功。" aria-label="复制桂枝汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>桂枝汤治太阳风，芍药甘草姜枣同，</span><span>解肌发表调营卫，汗出恶风此方功。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-yinqiao-san.html">银翘散<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">解表剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第一章解表剂 · 第二节辛凉解表剂 · 银翘散【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="银翘散 · 银翘散主上焦医，竹叶荆牛薄荷豉，
+甘桔芦根凉解法，风温初感此方宜。" aria-label="复制银翘散歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>银翘散主上焦医，竹叶荆牛薄荷豉，</span><span>甘桔芦根凉解法，风温初感此方宜。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-xiaochaihu-tang.html">小柴胡汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">和解剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第三章和解剂 · 第一节和解少阳剂 · 小柴胡汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="小柴胡汤 · 小柴胡汤和解供，半夏人参甘草从，
+更用黄芩加姜枣，少阳百病此为宗。" aria-label="复制小柴胡汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>小柴胡汤和解供，半夏人参甘草从，</span><span>更用黄芩加姜枣，少阳百病此为宗。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-huanglian-jiedu-tang.html">黄连解毒汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">清热剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第四章清热剂 · 第三节清热解毒剂 · 黄连解毒汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="黄连解毒汤 · 黄连解毒汤四味，黄柏黄芩栀子备，
+躁狂大热呕不眠，吐衄斑黄均可使。" aria-label="复制黄连解毒汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>黄连解毒汤四味，黄柏黄芩栀子备，</span><span>躁狂大热呕不眠，吐衄斑黄均可使。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-chengqi-tang.html">大承气汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">泻下剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第二章泻下剂 · 第一节寒下剂 · 大承气汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="大承气汤 · 大承气汤用芒硝，枳实厚朴大黄饶，
+救阴泻热功偏擅，急下阳明有数条。" aria-label="复制大承气汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>大承气汤用芒硝，枳实厚朴大黄饶，</span><span>救阴泻热功偏擅，急下阳明有数条。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-wuling-san.html">五苓散<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛湿剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十六章祛湿剂 · 第三节利水渗湿剂 · 五苓散【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="五苓散 · 五苓散治太阳腑，白术泽泻猪茯苓，
+膀胱化气添桂枝，利便消暑烦渴清。" aria-label="复制五苓散歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>五苓散治太阳腑，白术泽泻猪茯苓，</span><span>膀胱化气添桂枝，利便消暑烦渴清。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-zhenwu-tang.html">真武汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛湿剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十六章祛湿剂 · 第四节温化寒湿剂 · 真武汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="真武汤 · 真武汤壮肾中阳，茯苓术芍附生姜，
+少阴腹痛有水气，悸眩瞤惕保安康。" aria-label="复制真武汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>真武汤壮肾中阳，茯苓术芍附生姜，</span><span>少阴腹痛有水气，悸眩瞤惕保安康。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-duhuo-jisheng-tang.html">独活寄生汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛风湿剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十六章祛湿剂 · 第六节祛风胜湿剂 · 独活寄生汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="独活寄生汤 · 独活寄生艽防辛，芎归地芍桂苓均，
+杜仲牛膝人参草，冷风顽痹屈能伸。" aria-label="复制独活寄生汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>独活寄生艽防辛，芎归地芍桂苓均，</span><span>杜仲牛膝人参草，冷风顽痹屈能伸。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-erchen-tang.html">二陈汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛痰剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十七章祛痰剂 · 第一节燥湿化痰剂 · 二陈汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="二陈汤 · 二陈汤用半夏陈，益以茯苓甘草成，
+利气调中兼去湿，一切痰饮此方珍。" aria-label="复制二陈汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>二陈汤用半夏陈，益以茯苓甘草成，</span><span>利气调中兼去湿，一切痰饮此方珍。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-wendan-tang.html">温胆汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛痰剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十七章祛痰剂 · 第一节燥湿化痰剂 · 温胆汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="温胆汤 · 温胆夏茹枳陈助，佐以茯草姜枣煮，
+理气化痰利胆胃，胆郁痰扰诸症除。" aria-label="复制温胆汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>温胆夏茹枳陈助，佐以茯草姜枣煮，</span><span>理气化痰利胆胃，胆郁痰扰诸症除。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-suanzaoren-tang.html">酸枣仁汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">安神剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十章安神剂 · 第二节补养安神剂 · 酸枣仁汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="酸枣仁汤 · 酸枣仁汤治失眠，川芎知草茯苓煎，
+养血除烦清虚热，安然入睡梦乡甜。" aria-label="复制酸枣仁汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>酸枣仁汤治失眠，川芎知草茯苓煎，</span><span>养血除烦清虚热，安然入睡梦乡甜。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-xuefu-zhuyu-tang.html">血府逐瘀汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">活血剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十三章理血剂 · 第一节活血祛瘀剂 · 血府逐瘀汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="血府逐瘀汤 · 血府逐瘀归地桃，红花枳壳膝芎饶，
+柴胡赤芍甘桔梗，血化下行不作痨。" aria-label="复制血府逐瘀汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>血府逐瘀归地桃，红花枳壳膝芎饶，</span><span>柴胡赤芍甘桔梗，血化下行不作痨。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-buyang-huanwu-tang.html">补阳还五汤<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">活血剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十三章理血剂 · 第一节活血祛瘀剂 · 补阳还五汤【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="补阳还五汤 · 补阳还五赤芍芎，归尾通经佐地龙，
+四两黄芪为主药，血中瘀滞用桃红。" aria-label="复制补阳还五汤歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>补阳还五赤芍芎，归尾通经佐地龙，</span><span>四两黄芪为主药，血中瘀滞用桃红。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-tianma-gouteng-yin.html">天麻钩藤饮<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">平肝息风剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十四章治风剂 · 第二节平息内风剂 · 天麻钩藤饮【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="天麻钩藤饮 · 天麻钩藤益母桑，栀芩清热决潜阳，
+杜仲牛膝益肾损，茯神夜交安眠良。" aria-label="复制天麻钩藤饮歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>天麻钩藤益母桑，栀芩清热决潜阳，</span><span>杜仲牛膝益肾损，茯神夜交安眠良。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-baohe-wan.html">保和丸<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">消食剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十八章消食剂 · 第一节消食化滞剂 · 保和丸【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="保和丸 · 保和神曲与山楂，苓夏陈翘菔子加，
+曲糊为丸白汤下，亦可方中用麦芽。" aria-label="复制保和丸歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>保和神曲与山楂，苓夏陈翘菔子加，</span><span>曲糊为丸白汤下，亦可方中用麦芽。</span></p>
+    </article>
+        <article class="rhyme ">
+      <div class="name-line">
+                  <h3><a href="./formula-huoxiang-zhengqi-san.html">藿香正气散<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a></h3><span class="tag">祛湿剂</span>
+                <details class="hint"><summary class="info-trigger" aria-label="方歌出处"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">方歌出自李冀，左铮云主编《方剂学（全国中医药行业高等教育“十四五”规划教材）》 · 第十六章祛湿剂 · 第一节化湿和胃剂 · 藿香正气散【方歌】。保留教材分行，附方内容不作为本方组成。</span></details>        <button type="button" class="circle copy-verse" data-copy="藿香正气散 · 藿香正气大腹苏，甘桔陈苓术朴俱，
+夏曲白芷加姜枣，感伤岚瘴并能祛。" aria-label="复制藿香正气散歌诀"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span></button>
+      </div>
+      <p class="lines"><span>藿香正气大腹苏，甘桔陈苓术朴俱，</span><span>夏曲白芷加姜枣，感伤岚瘴并能祛。</span></p>
+    </article>
+          </div>
+              <nav class="pages" aria-label="列表分页">
+                                    <a data-page class="circle" aria-current="page" href="./formula-verses.html#library">1</a>
+                    <a data-page class="circle"  href="./formula-verses.html?page=2#library">2</a>
+                <a class="circle" aria-label="下一页" data-page href="./formula-verses.html?page=2#library"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>      </nav>
+      </div>
+</section>
+  </main>
+  <footer class="wrap footer">
+    <div class="resources">
+      <span>参考资料</span><details class="hint"><summary class="info-trigger" aria-label="资料与使用范围"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">可到大学资料库核查药用基原与图像，参考课程教学范围。资料与研究摘要仅供复习，不能作为自行服药的依据。</span></details>      <a class="text-btn" href="https://herbaltcm.sn.polyu.edu.hk/sc" target="_blank" rel="noopener noreferrer">香港理工大学中药资料库<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://library.hkbu.edu.hk/cml/" target="_blank" rel="noopener noreferrer">香港浸会大学中医药图书馆<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://med.yangtzeu.edu.cn/__local/E/D9/1B/5058A4FB437D18624213806818E_1B940AC8_1BEAC8.pdf#page=78" target="_blank" rel="noopener noreferrer">专业大纲<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://app.www.gov.cn/govdata/gov/202503/26/525844/article.html" target="_blank" rel="noopener noreferrer">药典公告<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>    </div>
+    <span>本草索引 v0.9.0</span>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="photo-title">
+    <div class="dialog-bar">
+      <h2 id="photo-title"></h2><span data-position></span>
+      <details class="hint"><summary class="info-trigger" aria-label="图源说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">基原照片展示来源物种，可能与入药部位不同。图谱和标本只作学习参考，可在下方查看图源及许可。</span></details>      <a class="circle original" aria-label="在新标签页打开原图" data-original target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+      <button class="circle dismiss" aria-label="关闭大图" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+    <div class="stage">
+      <button type="button" class="circle prev" aria-label="上一张" data-step="-1"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+      <button type="button" class="circle next" aria-label="下一张" data-step="1"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+    </div>
+    <div class="caption"><div data-credit></div><a class="text-btn" data-license target="_blank" rel="noopener noreferrer"></a><a class="text-btn" data-source target="_blank" rel="noopener noreferrer">来源<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+  </dialog>
+  <dialog id="saved" aria-labelledby="saved-heading">
+    <div class="dialog-bar"><h2 id="saved-heading">我的收藏</h2><details class="hint"><summary class="info-trigger" aria-label="收藏说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">收藏只保存在当前浏览器。点击药材卡片上的爱心即可添加或取消。</span></details><button class="circle dismiss" aria-label="关闭收藏" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <div class="saved-list"></div>
+  </dialog>
+  <dialog id="quiz" aria-labelledby="quiz-heading">
+    <div class="dialog-bar"><h2 id="quiz-heading">随机小测</h2><details class="hint"><summary class="info-trigger" aria-label="小测说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">按本库的主功效分类作答。答题记录不保存。</span></details><button class="circle dismiss" aria-label="关闭小测" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <div id="question"></div>
+  </dialog>
+  <div class="snack" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffbf24">
+  <meta name="description" content="本草索引 · 中药图鉴、方剂组成与配伍、药性歌诀和方歌">
+  <title>药材图鉴 · 本草索引</title>
+  <link rel="icon" type="image/png" href="./assets/mark.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/material-symbols.woff2">
+  <link rel="stylesheet" href="./assets/fonts/material-symbols-local.css?v=0.9.0">
+  <link rel="stylesheet" href="./assets/css/app.css?v=0.9.0">
+  <noscript><style>.utilities,.save,[data-copy],[data-print],[data-copy-link],[data-clear]{display:none!important}</style></noscript>
+      <script defer src="./assets/pages/catalog.js?v=0.9.0"></script>
+    <script defer src="./assets/pages/rows.js?v=0.9.0"></script>    <script defer src="./assets/js/pages.js?v=0.9.0"></script>
+    <script defer src="./assets/js/app.js?v=0.9.0"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="wrap appbar-row">
+      <div class="brand-group">
+        <a href="./index.html" class="brand" aria-label="本草索引首页">
+          <img src="./assets/mark.png" alt="" width="46" height="46"><strong>本草索引</strong>
+        </a>
+        <details class="hint"><summary class="info-trigger" aria-label="关于本草索引"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">把每一味中药，学成一张清晰的地图。本草索引面向中西医临床医学专业，按 28 类功效整理了 368 味药、26 首方剂、996 张本地图片、368 首药诀和 26 首教材方歌。可查性味归经、功效主治、配伍、炮制、药用部位和文献。站内资源采用相对路径。本资料只供学习，不能代替诊断、处方或药材鉴定。</span></details>      </div>
+      <nav class="tabs" aria-label="主导航">
+              <a href="./index.html" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">spa</span><span>药材库</span></a>
+              <a href="./formulas.html" ><span class="material-symbols-outlined" aria-hidden="true">menu_book</span><span>方剂库</span></a>
+              <a href="./herb-verses.html" ><span class="material-symbols-outlined" aria-hidden="true">auto_stories</span><span>歌诀集</span></a>
+            </nav>
+      <div class="utilities">
+        <button type="button" class="text-btn" data-saved aria-label="我的收藏"><span class="material-symbols-outlined" aria-hidden="true">favorite</span><span>收藏</span></button>
+        <button type="button" class="chip" data-quiz aria-label="随机小测"><span class="material-symbols-outlined" aria-hidden="true">quiz</span><span>小测</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+        <section id="today" aria-labelledby="today-title">
+      <div class="section-title">
+        <h2 id="today-title">今日内容</h2><details class="hint"><summary class="info-trigger" aria-label="今日内容说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">每天按北京时间展示一首方及其中一味药。点击换一组时，从全库分别随机抽取药材和方剂。</span></details>        <a class="shuffle text-btn" href="./index.html?draw=2451834" data-draw><span class="material-symbols-outlined" aria-hidden="true">refresh</span>换一组</a>
+      </div>
+      <div class="duo" aria-live="polite">
+                <article class="card feature herb-feature" data-id="renshen">
+              <a class="photo cover " href="./assets/images/herbs/150089879.jpg" data-preview="renshen" data-index="0" aria-label="放大人参 · 药材">
+      <img src="./assets/images/thumbs/150089879.jpg.webp" alt="人参 · 药材" decoding="auto" loading="eager">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <div class="feature-body">
+            <div class="tokens"><span class="label"><span class="material-symbols-outlined" aria-hidden="true">spa</span>药材</span><span>补气 · 微温</span></div>
+            <h3><a class="stretch" href="./herb-renshen.html">人参</a><span class="pinyin">Rén Shēn</span></h3>
+            <p class="summary">大补元气，补脾益肺，生津，安神益智</p>
+            <div class="feature-verse">人参大补元气真，健脾益肺又生津。</div>
+          </div>
+        </article>
+            <article class="card feature formula-feature" data-id="shengmai-san">
+          <div class="mosaic qty-3">                <a class="photo tile " href="./assets/images/herbs/150089879.jpg" data-preview="renshen" data-index="0" aria-label="放大人参 · 药材">
+      <img src="./assets/images/thumbs/150089879.jpg.webp" alt="人参 · 药材" decoding="auto" loading="eager">
+            <span class="tile-name">人参</span>
+          </a>
+                              <a class="photo tile " href="./assets/images/herbs/151731512.jpg" data-preview="maidong" data-index="0" aria-label="放大麦冬 · 药材">
+      <img src="./assets/images/thumbs/151731512.jpg.webp" alt="麦冬 · 药材" decoding="auto" loading="eager">
+            <span class="tile-name">麦冬</span>
+          </a>
+                              <a class="photo tile " href="./assets/images/herbs/9699681.jpg" data-preview="wuxinzi" data-index="0" aria-label="放大五味子 · 基原">
+      <img src="./assets/images/thumbs/9699681.jpg.webp" alt="五味子 · 基原" decoding="auto" loading="eager">
+            <span class="tile-name">五味子</span>
+          </a>
+              </div>
+          <div class="feature-body">
+            <div class="tokens"><span class="label"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span>方剂</span><span>补益剂 · 3 味</span></div>
+            <h3><a class="stretch" href="./formula-shengmai-san.html">生脉散</a></h3>
+            <p class="summary">益气生津，敛阴止汗</p>
+            <div class="feature-verse">人参补气，麦冬养阴生津，五味子敛肺止汗并益肾</div>
+          </div>
+        </article>
+          </div>
+    </section>
+    <section id="library" data-size="20" data-unit="味" aria-label="药材图鉴">
+  <div class="library-bar">
+    <div class="section-title">
+      <h1>药材图鉴</h1><details class="hint"><summary class="info-trigger" aria-label="药材图鉴说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">按药名、拼音、别名、功效、药用部位或歌诀检索。按斜杠键可聚焦搜索框。点击图片放大，点击文字和留白进入药材页。</span></details>    </div>
+        <form class="filters" id="filters" action="./index.html" method="get">
+            <div class="search-field">
+        <button type="submit" aria-label="搜索" class="circle"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+        <input name="q" aria-label="搜索药材图鉴" id="herb-search" placeholder="搜索药名、拼音、功效" type="search" maxlength="96" value="" autocomplete="off">
+        <button class="circle" type="button" aria-label="清空搜索" data-clear hidden><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <label class="select-box">
+        <select name="category" aria-label="功效分类">
+        <option value="">全部分类</option>
+                  <option value="补气" >补气 (14)</option>
+                  <option value="补阴" >补阴 (16)</option>
+                  <option value="清热解毒" >清热解毒 (29)</option>
+                  <option value="补血" >补血 (6)</option>
+                  <option value="解表" >解表 (27)</option>
+                  <option value="活血化瘀" >活血化瘀 (28)</option>
+                  <option value="利水渗湿" >利水渗湿 (23)</option>
+                  <option value="理气" >理气 (18)</option>
+                  <option value="平肝息风" >平肝息风 (13)</option>
+                  <option value="收涩" >收涩 (19)</option>
+                  <option value="补阳" >补阳 (17)</option>
+                  <option value="消食" >消食 (7)</option>
+                  <option value="温里" >温里 (11)</option>
+                  <option value="清热燥湿" >清热燥湿 (7)</option>
+                  <option value="清热泻火" >清热泻火 (12)</option>
+                  <option value="清热凉血" >清热凉血 (6)</option>
+                  <option value="泻下" >泻下 (10)</option>
+                  <option value="祛风湿" >祛风湿 (19)</option>
+                  <option value="化痰" >化痰 (19)</option>
+                  <option value="止咳平喘" >止咳平喘 (11)</option>
+                  <option value="安神" >安神 (13)</option>
+                  <option value="芳香化湿" >芳香化湿 (8)</option>
+                  <option value="止血" >止血 (15)</option>
+                  <option value="清虚热" >清虚热 (5)</option>
+                  <option value="驱虫" >驱虫 (5)</option>
+                  <option value="开窍" >开窍 (3)</option>
+                  <option value="攻毒杀虫止痒" >攻毒杀虫止痒 (5)</option>
+                  <option value="拔毒生肌" >拔毒生肌 (2)</option>
+                </select><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>      </label>
+            <label class="select-box">
+        <select name="meridian" aria-label="按归经">
+        <option value="">全部归经</option>
+                  <option value="肺" >肺经</option>
+                  <option value="心" >心经</option>
+                  <option value="肝" >肝经</option>
+                  <option value="脾" >脾经</option>
+                  <option value="肾" >肾经</option>
+                  <option value="胃" >胃经</option>
+                  <option value="大肠" >大肠经</option>
+                  <option value="小肠" >小肠经</option>
+                  <option value="膀胱" >膀胱经</option>
+                  <option value="胆" >胆经</option>
+                  <option value="心包" >心包经</option>
+                  <option value="三焦" >三焦经</option>
+                </select><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>      </label>
+            <label class="select-box">
+        <select name="sort" aria-label="排序" data-sort-select>
+                      <option value="" selected>推荐排序</option>
+                      <option value="pinyin" >按拼音</option>
+                      <option value="category" >按分类</option>
+                      <option value="name" >按药名</option>
+                  </select><span class="material-symbols-outlined" aria-hidden="true">expand_more</span>      </label>
+      <noscript><button class="filled">筛选</button></noscript>
+    </form>
+  </div>
+  <div id="results" aria-busy="false">
+    <div class="result-top"><span role="status" data-result-count>共 368 味</span>
+            <nav class="shortcuts" aria-label="常用分类">        <a data-page href="./index.html?category=%E8%A1%A5%E6%B0%94#library">补气</a>        <a data-page href="./index.html?category=%E8%A7%A3%E8%A1%A8#library">解表</a>        <a data-page href="./index.html?category=%E6%B8%85%E7%83%AD%E8%A7%A3%E6%AF%92#library">清热解毒</a>        <a data-page href="./index.html?category=%E6%B4%BB%E8%A1%80%E5%8C%96%E7%98%80#library">活血化瘀</a>        <a data-page href="./index.html?category=%E5%AE%89%E7%A5%9E#library">安神</a>      </nav>
+          </div>
+          <div class="herb-grid">
+            <article class="herb-card card" data-herb-card data-id="renshen">
+          <a class="photo cover " href="./assets/images/herbs/150089879.jpg" data-preview="renshen" data-index="0" aria-label="放大人参 · 药材">
+      <img src="./assets/images/thumbs/150089879.jpg.webp" alt="人参 · 药材" decoding="auto" loading="eager">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="renshen" data-name="人参" class="circle save" aria-pressed="false" aria-label="收藏人参">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-renshen.html">人参</a></h3>
+          <span class="pinyin" lang="zh-Latn">Rén Shēn</span>
+        </div>
+        <div class="tokens"><span class="tag">补气</span>
+        <span class="flavour">甘、微苦 · 微温</span>
+        </div>
+        <p class="summary">大补元气，补脾益肺，生津，安神益智</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="gouqizi">
+          <a class="photo cover " href="./assets/images/herbs/119459650.jpg" data-preview="gouqizi" data-index="0" aria-label="放大枸杞子 · 药材">
+      <img src="./assets/images/thumbs/119459650.jpg.webp" alt="枸杞子 · 药材" decoding="auto" loading="eager">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="gouqizi" data-name="枸杞子" class="circle save" aria-pressed="false" aria-label="收藏枸杞子">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-gouqizi.html">枸杞子</a></h3>
+          <span class="pinyin" lang="zh-Latn">Gǒu Qǐ Zǐ</span>
+        </div>
+        <div class="tokens"><span class="tag">补阴</span>
+        <span class="flavour">甘 · 平</span>
+        </div>
+        <p class="summary">滋补肝肾，益精明目，润肺</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="huangqi">
+          <a class="photo cover " href="./assets/images/herbs/149435231.jpg" data-preview="huangqi" data-index="0" aria-label="放大黄芪 · 药材">
+      <img src="./assets/images/thumbs/149435231.jpg.webp" alt="黄芪 · 药材" decoding="auto" loading="eager">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="huangqi" data-name="黄芪" class="circle save" aria-pressed="false" aria-label="收藏黄芪">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-huangqi.html">黄芪</a></h3>
+          <span class="pinyin" lang="zh-Latn">Huáng Qí</span>
+        </div>
+        <div class="tokens"><span class="tag">补气</span>
+        <span class="flavour">甘 · 微温</span>
+        </div>
+        <p class="summary">补气升阳，固表止汗，利水消肿，托毒生肌</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="jinyinhua">
+          <a class="photo cover " href="./assets/images/herbs/144497494.jpg" data-preview="jinyinhua" data-index="0" aria-label="放大金银花 · 药材">
+      <img src="./assets/images/thumbs/144497494.jpg.webp" alt="金银花 · 药材" decoding="auto" loading="eager">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="jinyinhua" data-name="金银花" class="circle save" aria-pressed="false" aria-label="收藏金银花">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-jinyinhua.html">金银花</a></h3>
+          <span class="pinyin" lang="zh-Latn">Jīn Yín Huā</span>
+        </div>
+        <div class="tokens"><span class="tag">清热解毒</span>
+        <span class="flavour">甘 · 寒</span>
+        </div>
+        <p class="summary">清热解毒，疏散风热</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="danggui">
+          <a class="photo cover " href="./assets/images/herbs/151583461.jpg" data-preview="danggui" data-index="0" aria-label="放大当归 · 药材">
+      <img src="./assets/images/thumbs/151583461.jpg.webp" alt="当归 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="danggui" data-name="当归" class="circle save" aria-pressed="false" aria-label="收藏当归">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-danggui.html">当归</a></h3>
+          <span class="pinyin" lang="zh-Latn">Dāng Guī</span>
+        </div>
+        <div class="tokens"><span class="tag">补血</span>
+        <span class="flavour">甘、辛 · 温</span>
+        </div>
+        <p class="summary">补血活血，调经止痛，润肠通便</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="juhua">
+          <a class="photo cover " href="./assets/images/herbs/153136463.jpg" data-preview="juhua" data-index="0" aria-label="放大菊花 · 药材">
+      <img src="./assets/images/thumbs/153136463.jpg.webp" alt="菊花 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="juhua" data-name="菊花" class="circle save" aria-pressed="false" aria-label="收藏菊花">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-juhua.html">菊花</a></h3>
+          <span class="pinyin" lang="zh-Latn">Jú Huā</span>
+        </div>
+        <div class="tokens"><span class="tag">解表</span>
+        <span class="flavour">甘、苦 · 微寒</span>
+        </div>
+        <p class="summary">疏风清热，平肝明目</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="baishao">
+          <a class="photo cover " href="./assets/images/herbs/153104481.jpg" data-preview="baishao" data-index="0" aria-label="放大白芍 · 药材">
+      <img src="./assets/images/thumbs/153104481.jpg.webp" alt="白芍 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="baishao" data-name="白芍" class="circle save" aria-pressed="false" aria-label="收藏白芍">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-baishao.html">白芍</a></h3>
+          <span class="pinyin" lang="zh-Latn">Bái Sháo</span>
+        </div>
+        <div class="tokens"><span class="tag">补血</span>
+        <span class="flavour">苦、酸 · 微寒</span>
+        </div>
+        <p class="summary">养血调经，柔肝止痛，敛阴止汗，平抑肝阳</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="danshen">
+          <a class="photo cover " href="./assets/images/herbs/150353100.jpg" data-preview="danshen" data-index="0" aria-label="放大丹参 · 药材">
+      <img src="./assets/images/thumbs/150353100.jpg.webp" alt="丹参 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="danshen" data-name="丹参" class="circle save" aria-pressed="false" aria-label="收藏丹参">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-danshen.html">丹参</a></h3>
+          <span class="pinyin" lang="zh-Latn">Dān Shēn</span>
+        </div>
+        <div class="tokens"><span class="tag">活血化瘀</span>
+        <span class="flavour">苦 · 微寒</span>
+        </div>
+        <p class="summary">活血祛瘀，通经止痛，清心除烦，凉血消痈</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="fuling">
+          <a class="photo cover " href="./assets/images/herbs/144496675.jpg" data-preview="fuling" data-index="0" aria-label="放大茯苓 · 药材">
+      <img src="./assets/images/thumbs/144496675.jpg.webp" alt="茯苓 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="fuling" data-name="茯苓" class="circle save" aria-pressed="false" aria-label="收藏茯苓">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-fuling.html">茯苓</a></h3>
+          <span class="pinyin" lang="zh-Latn">Fú Líng</span>
+        </div>
+        <div class="tokens"><span class="tag">利水渗湿</span>
+        <span class="flavour">甘、淡 · 平</span>
+        </div>
+        <p class="summary">利水渗湿，健脾，宁心</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="chenpi">
+          <a class="photo cover " href="./assets/images/herbs/4863741.jpg" data-preview="chenpi" data-index="0" aria-label="放大陈皮 · 药材">
+      <img src="./assets/images/thumbs/4863741.jpg.webp" alt="陈皮 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>3</span>          </a>
+              <button type="button" data-favorite-toggle="chenpi" data-name="陈皮" class="circle save" aria-pressed="false" aria-label="收藏陈皮">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-chenpi.html">陈皮</a></h3>
+          <span class="pinyin" lang="zh-Latn">Chén Pí</span>
+        </div>
+        <div class="tokens"><span class="tag">理气</span>
+        <span class="flavour">苦、辛 · 温</span>
+        </div>
+        <p class="summary">理气健脾，燥湿化痰</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="tianma">
+          <a class="photo cover " href="./assets/images/herbs/148872666.jpg" data-preview="tianma" data-index="0" aria-label="放大天麻 · 药材">
+      <img src="./assets/images/thumbs/148872666.jpg.webp" alt="天麻 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="tianma" data-name="天麻" class="circle save" aria-pressed="false" aria-label="收藏天麻">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-tianma.html">天麻</a></h3>
+          <span class="pinyin" lang="zh-Latn">Tiān Má</span>
+        </div>
+        <div class="tokens"><span class="tag">平肝息风</span>
+        <span class="flavour">甘 · 平</span>
+        </div>
+        <p class="summary">息风止痉，平抑肝阳，祛风通络</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="lianzi">
+          <a class="photo cover " href="./assets/images/herbs/12202901.jpg" data-preview="lianzi" data-index="0" aria-label="放大莲子 · 药材">
+      <img src="./assets/images/thumbs/12202901.jpg.webp" alt="莲子 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>5</span>          </a>
+              <button type="button" data-favorite-toggle="lianzi" data-name="莲子" class="circle save" aria-pressed="false" aria-label="收藏莲子">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-lianzi.html">莲子</a></h3>
+          <span class="pinyin" lang="zh-Latn">Lián Zǐ</span>
+        </div>
+        <div class="tokens"><span class="tag">收涩</span>
+        <span class="flavour">甘、涩 · 平</span>
+        </div>
+        <p class="summary">补脾止泻，益肾涩精，养心安神</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="dangshen">
+          <a class="photo cover " href="./assets/images/herbs/152090372.jpg" data-preview="dangshen" data-index="0" aria-label="放大党参 · 药材">
+      <img src="./assets/images/thumbs/152090372.jpg.webp" alt="党参 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="dangshen" data-name="党参" class="circle save" aria-pressed="false" aria-label="收藏党参">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-dangshen.html">党参</a></h3>
+          <span class="pinyin" lang="zh-Latn">Dǎng Shēn</span>
+        </div>
+        <div class="tokens"><span class="tag">补气</span>
+        <span class="flavour">甘 · 平</span>
+        </div>
+        <p class="summary">补脾益肺，养血生津</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="baizhu">
+          <a class="photo cover " href="./assets/images/herbs/152951663.jpg" data-preview="baizhu" data-index="0" aria-label="放大白术 · 药材">
+      <img src="./assets/images/thumbs/152951663.jpg.webp" alt="白术 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>2</span>          </a>
+              <button type="button" data-favorite-toggle="baizhu" data-name="白术" class="circle save" aria-pressed="false" aria-label="收藏白术">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-baizhu.html">白术</a></h3>
+          <span class="pinyin" lang="zh-Latn">Bái Zhú</span>
+        </div>
+        <div class="tokens"><span class="tag">补气</span>
+        <span class="flavour">苦、甘 · 温</span>
+        </div>
+        <p class="summary">健脾益气，燥湿利水，止汗，安胎</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="honghua">
+          <a class="photo cover " href="./assets/images/herbs/11446487.jpg" data-preview="honghua" data-index="0" aria-label="放大红花 · 药材">
+      <img src="./assets/images/thumbs/11446487.jpg.webp" alt="红花 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>6</span>          </a>
+              <button type="button" data-favorite-toggle="honghua" data-name="红花" class="circle save" aria-pressed="false" aria-label="收藏红花">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-honghua.html">红花</a></h3>
+          <span class="pinyin" lang="zh-Latn">Hóng Huā</span>
+        </div>
+        <div class="tokens"><span class="tag">活血化瘀</span>
+        <span class="flavour">辛 · 温</span>
+        </div>
+        <p class="summary">活血通经，散瘀止痛</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="duzhong">
+          <a class="photo cover " href="./assets/images/herbs/153822208.jpg" data-preview="duzhong" data-index="0" aria-label="放大杜仲 · 药材">
+      <img src="./assets/images/thumbs/153822208.jpg.webp" alt="杜仲 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="duzhong" data-name="杜仲" class="circle save" aria-pressed="false" aria-label="收藏杜仲">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-duzhong.html">杜仲</a></h3>
+          <span class="pinyin" lang="zh-Latn">Dù Zhòng</span>
+        </div>
+        <div class="tokens"><span class="tag">补阳</span>
+        <span class="flavour">甘 · 温</span>
+        </div>
+        <p class="summary">补肝肾，强筋骨，安胎</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="mahuang">
+          <a class="photo cover " href="./assets/images/herbs/76825141.jpg" data-preview="mahuang" data-index="0" aria-label="放大麻黄 · 基原">
+      <img src="./assets/images/thumbs/76825141.jpg.webp" alt="麻黄 · 基原" decoding="async" loading="lazy">
+            <span class="photo-label">基原</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="mahuang" data-name="麻黄" class="circle save" aria-pressed="false" aria-label="收藏麻黄">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-mahuang.html">麻黄</a></h3>
+          <span class="pinyin" lang="zh-Latn">Má Huáng</span>
+        </div>
+        <div class="tokens"><span class="tag">解表</span>
+        <span class="flavour">辛、微苦 · 温</span>
+        </div>
+        <p class="summary">发汗解表，宣肺平喘，利水消肿</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="bohe">
+          <a class="photo cover " href="./assets/images/herbs/42130216.jpg" data-preview="bohe" data-index="0" aria-label="放大薄荷 · 基原">
+      <img src="./assets/images/thumbs/42130216.jpg.webp" alt="薄荷 · 基原" decoding="async" loading="lazy">
+            <span class="photo-label">基原</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="bohe" data-name="薄荷" class="circle save" aria-pressed="false" aria-label="收藏薄荷">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-bohe.html">薄荷</a></h3>
+          <span class="pinyin" lang="zh-Latn">Bò He</span>
+        </div>
+        <div class="tokens"><span class="tag">解表</span>
+        <span class="flavour">辛 · 凉</span>
+        </div>
+        <p class="summary">疏散风热，清利头目，利咽透疹，疏肝行气</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="xiyangshen">
+          <a class="photo cover " href="./assets/images/herbs/151023518.jpg" data-preview="xiyangshen" data-index="0" aria-label="放大西洋参 · 药材">
+      <img src="./assets/images/thumbs/151023518.jpg.webp" alt="西洋参 · 药材" decoding="async" loading="lazy">
+            <span class="photo-label">药材</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="xiyangshen" data-name="西洋参" class="circle save" aria-pressed="false" aria-label="收藏西洋参">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-xiyangshen.html">西洋参</a></h3>
+          <span class="pinyin" lang="zh-Latn">Xī Yáng Shēn</span>
+        </div>
+        <div class="tokens"><span class="tag">补气</span>
+        <span class="flavour">甘、微苦 · 凉</span>
+        </div>
+        <p class="summary">补气养阴，清热生津</p>
+      </div>
+    </article>
+        <article class="herb-card card" data-herb-card data-id="shanzha">
+          <a class="photo cover " href="./assets/images/herbs/2820076.jpg" data-preview="shanzha" data-index="0" aria-label="放大山楂 · 基原">
+      <img src="./assets/images/thumbs/2820076.jpg.webp" alt="山楂 · 基原" decoding="async" loading="lazy">
+            <span class="photo-label">基原</span>
+      <span class="photo-count"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>4</span>          </a>
+              <button type="button" data-favorite-toggle="shanzha" data-name="山楂" class="circle save" aria-pressed="false" aria-label="收藏山楂">
+      <span class="material-symbols-outlined" aria-hidden="true">favorite</span>    </button>
+          <div class="body">
+        <div class="name-line">
+          <h3><a class="stretch" href="./herb-shanzha.html">山楂</a></h3>
+          <span class="pinyin" lang="zh-Latn">Shān Zhā</span>
+        </div>
+        <div class="tokens"><span class="tag">消食</span>
+        <span class="flavour">酸、甘 · 微温</span>
+        </div>
+        <p class="summary">消食化积，行气散瘀，化浊降脂</p>
+      </div>
+    </article>
+          </div>
+              <nav class="pages" aria-label="列表分页">
+                                    <a data-page class="circle" aria-current="page" href="./index.html#library">1</a>
+                    <a data-page class="circle"  href="./index.html?page=2#library">2</a>
+        <span>…</span>            <a data-page class="circle"  href="./index.html?page=19#library">19</a>
+                <a class="circle" aria-label="下一页" data-page href="./index.html?page=2#library"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></a>      </nav>
+      </div>
+</section>
+  </main>
+  <footer class="wrap footer">
+    <div class="resources">
+      <span>参考资料</span><details class="hint"><summary class="info-trigger" aria-label="资料与使用范围"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">可到大学资料库核查药用基原与图像，参考课程教学范围。资料与研究摘要仅供复习，不能作为自行服药的依据。</span></details>      <a class="text-btn" href="https://herbaltcm.sn.polyu.edu.hk/sc" target="_blank" rel="noopener noreferrer">香港理工大学中药资料库<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://library.hkbu.edu.hk/cml/" target="_blank" rel="noopener noreferrer">香港浸会大学中医药图书馆<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://med.yangtzeu.edu.cn/__local/E/D9/1B/5058A4FB437D18624213806818E_1B940AC8_1BEAC8.pdf#page=78" target="_blank" rel="noopener noreferrer">专业大纲<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a><a class="text-btn" href="https://app.www.gov.cn/govdata/gov/202503/26/525844/article.html" target="_blank" rel="noopener noreferrer">药典公告<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>    </div>
+    <span>本草索引 v0.9.0</span>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="photo-title">
+    <div class="dialog-bar">
+      <h2 id="photo-title"></h2><span data-position></span>
+      <details class="hint"><summary class="info-trigger" aria-label="图源说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">基原照片展示来源物种，可能与入药部位不同。图谱和标本只作学习参考，可在下方查看图源及许可。</span></details>      <a class="circle original" aria-label="在新标签页打开原图" data-original target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+      <button class="circle dismiss" aria-label="关闭大图" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+    <div class="stage">
+      <button type="button" class="circle prev" aria-label="上一张" data-step="-1"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+      <button type="button" class="circle next" aria-label="下一张" data-step="1"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+    </div>
+    <div class="caption"><div data-credit></div><a class="text-btn" data-license target="_blank" rel="noopener noreferrer"></a><a class="text-btn" data-source target="_blank" rel="noopener noreferrer">来源<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></div>
+  </dialog>
+  <dialog id="saved" aria-labelledby="saved-heading">
+    <div class="dialog-bar"><h2 id="saved-heading">我的收藏</h2><details class="hint"><summary class="info-trigger" aria-label="收藏说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">收藏只保存在当前浏览器。点击药材卡片上的爱心即可添加或取消。</span></details><button class="circle dismiss" aria-label="关闭收藏" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <div class="saved-list"></div>
+  </dialog>
+  <dialog id="quiz" aria-labelledby="quiz-heading">
+    <div class="dialog-bar"><h2 id="quiz-heading">随机小测</h2><details class="hint"><summary class="info-trigger" aria-label="小测说明"><span class="material-symbols-outlined" aria-hidden="true">info</span></summary><span class="info-popover">按本库的主功效分类作答。答题记录不保存。</span></details><button class="circle dismiss" aria-label="关闭小测" data-dismiss><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+    <div id="question"></div>
+  </dialog>
+  <div class="snack" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
